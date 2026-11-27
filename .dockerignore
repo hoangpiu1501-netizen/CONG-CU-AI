@@ -1,0 +1,10 @@
+.git
+.venv
+tmp
+runtime
+.env
+node_modules
+dist
+media
+evidence
+**/__pycache__

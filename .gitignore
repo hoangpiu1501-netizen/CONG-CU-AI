@@ -1,5 +1,6 @@
 .venv/
 __pycache__/
+*.pyc
 .pytest_cache/
 .env
 runtime/
@@ -7,5 +8,6 @@ tmp/
 node_modules/
 dist/
 *.sqlite*
+*.db
 *.log
 !evidence/*.log
