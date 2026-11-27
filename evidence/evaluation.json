@@ -1,0 +1,52 @@
+{
+  "python": "3.12.14",
+  "dataset_seed": 3051,
+  "docx": {
+    "tp": 25,
+    "fp": 0,
+    "fn": 0,
+    "clean": 15,
+    "false_alarm": 0
+  },
+  "docx_holdout": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "clean": 6,
+    "false_alarm": 0
+  },
+  "format_recall": 1.0,
+  "clean_false_alarm_rate": 0.0,
+  "rag_n": 30,
+  "recall_at_3": 1.0,
+  "wrong_citations": 0,
+  "rag_answered": 27,
+  "outside_refusals": 10,
+  "outside_n": 10,
+  "threshold": {
+    "threshold": 0.65,
+    "fp": 0,
+    "fn": 0,
+    "cost": 0
+  },
+  "concurrency_requests": 50,
+  "duplicate_numbers": 0,
+  "agent_tasks": 12,
+  "agent_pass": 12,
+  "unauthorized_agent_writes": 0,
+  "reminder_first": 1,
+  "reminder_repeat": 0,
+  "profile": {
+    "row_count": 40,
+    "unique_ids": true,
+    "required_complete": true,
+    "domain_valid": true,
+    "referential_hash_valid": true
+  },
+  "limitations": [
+    "Synthetic data; no real-world accuracy claim.",
+    "DOCX generator and checker share assumptions; holdout is synthetic, not independent external validation.",
+    "Extractive lexical RAG; no embedding or generative answer quality measured.",
+    "Live Ollama tested separately; not included in offline scores."
+  ]
+}

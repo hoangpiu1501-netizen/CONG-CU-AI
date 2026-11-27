@@ -1,0 +1,18 @@
+[
+ {"q":"Lề trái 30 đến 35 mm đúng không?","answerable":true},
+ {"q":"Giấy A4 rộng dài bao nhiêu?","answerable":true},
+ {"q":"Font Times New Roman màu đen đúng không?","answerable":true},
+ {"q":"Tiêu ngữ Độc lập Tự do Hạnh phúc","answerable":true},
+ {"q":"Chấp thuận dự thảo nội bộ cần lãnh đạo?","answerable":true},
+ {"q":"Quá hạn 48 giờ thì chuyển hàng đợi nào?","answerable":true},
+ {"q":"Số trang thứ nhất có in không?","answerable":true},
+ {"q":"Nơi nhận để giải quyết thi hành","answerable":true},
+ {"q":"Dự báo giá vàng ngày mai","answerable":false},
+ {"q":"Công thức nấu phở bò","answerable":false},
+ {"q":"Học phí ngành y năm tới","answerable":false},
+ {"q":"Cổ phiếu nào sinh lời","answerable":false},
+ {"q":"Bản đồ đường đi sân bay","answerable":false},
+ {"q":"Cách điều trị đau đầu","answerable":false},
+ {"q":"Bóng đá hôm qua ai thắng","answerable":false},
+ {"q":"Văn bản quy định mức lương giảng viên","answerable":false}
+]

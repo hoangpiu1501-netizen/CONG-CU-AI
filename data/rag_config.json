@@ -1,0 +1,5 @@
+{
+  "threshold": 0.65,
+  "selection": "min(5*FP + FN), development only; higher threshold breaks ties",
+  "n": 16
+}

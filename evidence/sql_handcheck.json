@@ -1,0 +1,42 @@
+{
+  "status_counts": {
+    "approved": 1,
+    "draft": 4,
+    "reviewed": 1,
+    "submitted": 2
+  },
+  "status_expected": {
+    "draft": 4,
+    "submitted": 2,
+    "reviewed": 1,
+    "approved": 1
+  },
+  "n": 8,
+  "checks_actual": [
+    4,
+    3,
+    2,
+    0.5
+  ],
+  "checks_expected": [
+    4,
+    3,
+    2,
+    0.5
+  ],
+  "profile_4_checks": {
+    "trung": 1,
+    "khong_chuan": 1,
+    "trong": 1,
+    "ngoai_lai": 1
+  },
+  "profile_expected": {
+    "trung": 1,
+    "khong_chuan": 1,
+    "trong": 1,
+    "ngoai_lai": 1
+  },
+  "chart": "evidence/chart_docx_errors.svg",
+  "explanation": "4 lượt, tổng 3 lỗi; 2 lượt không lỗi => 2/4=50%. 4 phép kiểm hồ sơ phát hiện đúng 1 trùng, 1 không chuẩn, 1 trống, 1 ngoại lai.",
+  "passed": true
+}

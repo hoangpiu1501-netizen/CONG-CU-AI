@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:0.5b",
+  "url": "http://127.0.0.1:11435",
+  "temperature": 0,
+  "force_cpu": "true",
+  "elapsed_seconds": 1.913,
+  "result": {
+    "body": "Du lich: \"Tập huấn văn thư\"",
+    "mode": "ollama",
+    "notice": "Nội dung AI đề xuất. Đối chiếu tên, số liệu và căn cứ trước khi lưu."
+  },
+  "live_call_succeeded": true,
+  "scope": "One synthetic request, smoke test only; no quality or factual-accuracy claim."
+}

@@ -1,0 +1,446 @@
+[
+  {
+    "q": "Khổ giấy A4 có kích thước nào?",
+    "source": "nd30-paper",
+    "retrieved": [
+      "nd30-paper",
+      "nd30-font",
+      "internal-approval"
+    ],
+    "cited": [
+      "nd30-paper"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Khi nào trình bày bảng biểu theo chiều rộng?",
+    "source": "nd30-paper",
+    "retrieved": [
+      "nd30-paper",
+      "nd30-national",
+      "nd30-agency"
+    ],
+    "cited": [
+      "nd30-paper"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Văn bản hành chính dùng khổ giấy gì?",
+    "source": "nd30-paper",
+    "retrieved": [
+      "nd30-paper",
+      "nd30-number",
+      "internal-approval"
+    ],
+    "cited": [
+      "nd30-paper"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Lề trái văn bản bao nhiêu mm?",
+    "source": "nd30-margins",
+    "retrieved": [
+      "nd30-margins",
+      "nd30-paper",
+      "internal-overdue"
+    ],
+    "cited": [
+      "nd30-margins"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Căn lề trên và dưới khoảng bao nhiêu?",
+    "source": "nd30-margins",
+    "retrieved": [
+      "nd30-margins",
+      "nd30-pages",
+      "nd30-date"
+    ],
+    "cited": [
+      "nd30-margins"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Lề phải có khoảng cách nào?",
+    "source": "nd30-margins",
+    "retrieved": [
+      "nd30-margins",
+      "nd30-national",
+      "internal-overdue"
+    ],
+    "cited": [],
+    "refused": true,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Phông chữ nào được sử dụng?",
+    "source": "nd30-font",
+    "retrieved": [
+      "nd30-font",
+      "internal-approval",
+      "internal-legacy"
+    ],
+    "cited": [
+      "nd30-font"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Bộ mã Unicode theo tiêu chuẩn nào?",
+    "source": "nd30-font",
+    "retrieved": [
+      "nd30-font",
+      "nd30-national",
+      "internal-approval"
+    ],
+    "cited": [],
+    "refused": true,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Màu chữ trong văn bản là màu gì?",
+    "source": "nd30-font",
+    "retrieved": [
+      "nd30-font",
+      "internal-approval",
+      "nd30-agency"
+    ],
+    "cited": [
+      "nd30-font"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Số trang đặt ở vị trí nào?",
+    "source": "nd30-pages",
+    "retrieved": [
+      "nd30-pages",
+      "internal-approval",
+      "nd30-margins"
+    ],
+    "cited": [
+      "nd30-pages"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Trang thứ nhất có hiển thị số trang không?",
+    "source": "nd30-pages",
+    "retrieved": [
+      "nd30-pages",
+      "internal-retention",
+      "internal-overdue"
+    ],
+    "cited": [
+      "nd30-pages"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Đánh số trang dùng cỡ chữ nào?",
+    "source": "nd30-pages",
+    "retrieved": [
+      "nd30-pages",
+      "nd30-number",
+      "nd30-date"
+    ],
+    "cited": [
+      "nd30-pages"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Quốc hiệu của văn bản hành chính là gì?",
+    "source": "nd30-national",
+    "retrieved": [
+      "nd30-national",
+      "nd30-number",
+      "nd30-paper"
+    ],
+    "cited": [
+      "nd30-national"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Tiêu ngữ được viết thế nào?",
+    "source": "nd30-national",
+    "retrieved": [
+      "nd30-national",
+      "nd30-date",
+      "nd30-number"
+    ],
+    "cited": [
+      "nd30-national"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Tên cơ quan chủ quản trình bày ra sao?",
+    "source": "nd30-agency",
+    "retrieved": [
+      "nd30-agency",
+      "nd30-title",
+      "nd30-number"
+    ],
+    "cited": [],
+    "refused": true,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Tên cơ quan tổ chức ban hành gồm gì?",
+    "source": "nd30-agency",
+    "retrieved": [
+      "nd30-agency",
+      "nd30-number",
+      "nd30-recipients"
+    ],
+    "cited": [
+      "nd30-agency"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Số ký hiệu văn bản gồm gì?",
+    "source": "nd30-number",
+    "retrieved": [
+      "nd30-number",
+      "internal-registry",
+      "nd30-agency"
+    ],
+    "cited": [
+      "nd30-number"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Ký hiệu viết tắt tên loại ra sao?",
+    "source": "nd30-number",
+    "retrieved": [
+      "nd30-number",
+      "internal-retention",
+      "nd30-title"
+    ],
+    "cited": [
+      "nd30-number"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Ngày tháng năm ban hành ghi như thế nào?",
+    "source": "nd30-date",
+    "retrieved": [
+      "nd30-date",
+      "internal-registry",
+      "internal-retention"
+    ],
+    "cited": [
+      "nd30-date"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Ngày dưới 10 ghi thêm số 0 không?",
+    "source": "nd30-date",
+    "retrieved": [
+      "nd30-date",
+      "internal-registry",
+      "internal-overdue"
+    ],
+    "cited": [
+      "nd30-date"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Trích yếu nội dung là gì?",
+    "source": "nd30-title",
+    "retrieved": [
+      "nd30-title",
+      "internal-approval",
+      "nd30-recipients"
+    ],
+    "cited": [
+      "nd30-title"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Tên loại và trích yếu trình bày theo đâu?",
+    "source": "nd30-title",
+    "retrieved": [
+      "nd30-title",
+      "nd30-agency",
+      "nd30-number"
+    ],
+    "cited": [
+      "nd30-title"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Nơi nhận xác định những ai?",
+    "source": "nd30-recipients",
+    "retrieved": [
+      "nd30-recipients",
+      "internal-approval",
+      "internal-secrets"
+    ],
+    "cited": [
+      "nd30-recipients"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Danh sách nhận để thi hành và lưu theo đâu?",
+    "source": "nd30-recipients",
+    "retrieved": [
+      "nd30-recipients",
+      "internal-retention",
+      "nd30-pages"
+    ],
+    "cited": [
+      "nd30-recipients"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Quy trình duyệt nội bộ mô phỏng gồm bước nào?",
+    "source": "internal-approval",
+    "retrieved": [
+      "internal-approval",
+      "internal-overdue",
+      "internal-legacy"
+    ],
+    "cited": [
+      "internal-approval"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "AI được ký và phát hành không?",
+    "source": "internal-approval",
+    "retrieved": [
+      "internal-approval",
+      "internal-registry",
+      "internal-retention"
+    ],
+    "cited": [
+      "internal-approval"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Sổ đăng ký cấp số đi đến như thế nào?",
+    "source": "internal-registry",
+    "retrieved": [
+      "internal-registry",
+      "nd30-number",
+      "nd30-font"
+    ],
+    "cited": [
+      "internal-registry"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Được nạp văn bản mật vào demo không?",
+    "source": "internal-secrets",
+    "retrieved": [
+      "internal-secrets",
+      "internal-overdue",
+      "internal-approval"
+    ],
+    "cited": [
+      "internal-secrets"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Thời hạn lưu tệp tải lên và dự thảo là gì?",
+    "source": "internal-retention",
+    "retrieved": [
+      "internal-retention",
+      "internal-approval",
+      "nd30-date"
+    ],
+    "cited": [
+      "internal-retention"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  },
+  {
+    "q": "Nhắc duyệt hồ sơ quá hạn xử lý thế nào?",
+    "source": "internal-overdue",
+    "retrieved": [
+      "internal-overdue",
+      "internal-retention",
+      "internal-legacy"
+    ],
+    "cited": [
+      "internal-overdue"
+    ],
+    "refused": false,
+    "hit": true,
+    "wrong_citation": false
+  }
+]

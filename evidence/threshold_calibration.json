@@ -1,0 +1,62 @@
+[
+  {
+    "threshold": 0.25,
+    "fp": 4,
+    "fn": 0,
+    "cost": 20
+  },
+  {
+    "threshold": 0.3,
+    "fp": 3,
+    "fn": 0,
+    "cost": 15
+  },
+  {
+    "threshold": 0.35,
+    "fp": 1,
+    "fn": 0,
+    "cost": 5
+  },
+  {
+    "threshold": 0.38,
+    "fp": 1,
+    "fn": 0,
+    "cost": 5
+  },
+  {
+    "threshold": 0.4,
+    "fp": 1,
+    "fn": 0,
+    "cost": 5
+  },
+  {
+    "threshold": 0.45,
+    "fp": 0,
+    "fn": 0,
+    "cost": 0
+  },
+  {
+    "threshold": 0.5,
+    "fp": 0,
+    "fn": 0,
+    "cost": 0
+  },
+  {
+    "threshold": 0.55,
+    "fp": 0,
+    "fn": 0,
+    "cost": 0
+  },
+  {
+    "threshold": 0.6,
+    "fp": 0,
+    "fn": 0,
+    "cost": 0
+  },
+  {
+    "threshold": 0.65,
+    "fp": 0,
+    "fn": 0,
+    "cost": 0
+  }
+]

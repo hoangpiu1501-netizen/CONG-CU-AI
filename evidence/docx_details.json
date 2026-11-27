@@ -1,0 +1,782 @@
+[
+  {
+    "id": "VB001",
+    "file": "VB001.docx",
+    "kind": "decision",
+    "split": "development",
+    "expected_codes": [
+      "MARGIN_LEFT"
+    ],
+    "sha256": "c5a3c0e0dd800094428da61126e5714c8aab8f5ed47d230ed45ac0febc4fa50f",
+    "seed": 3051,
+    "found": [
+      "MARGIN_LEFT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB002",
+    "file": "VB002.docx",
+    "kind": "notice",
+    "split": "development",
+    "expected_codes": [
+      "FONT"
+    ],
+    "sha256": "1f1b05ed0c0da77612ac9810d053207f16e3219a42894b39186beeaa8904263a",
+    "seed": 3051,
+    "found": [
+      "FONT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB003",
+    "file": "VB003.docx",
+    "kind": "proposal",
+    "split": "development",
+    "expected_codes": [
+      "RECIPIENT"
+    ],
+    "sha256": "52249cb5402f10d4f62a0b2631548abe1549f1da5913db7991a3226b67b9c0cd",
+    "seed": 3051,
+    "found": [
+      "RECIPIENT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB004",
+    "file": "VB004.docx",
+    "kind": "plan",
+    "split": "development",
+    "expected_codes": [
+      "NATIONAL"
+    ],
+    "sha256": "5b2c06a505a9dd3dd29801c6a6e6940b14bb0eac764b189094dd40fc88a1d14d",
+    "seed": 3051,
+    "found": [
+      "NATIONAL"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB005",
+    "file": "VB005.docx",
+    "kind": "decision",
+    "split": "development",
+    "expected_codes": [
+      "DATE"
+    ],
+    "sha256": "92440ea78df24a367689fac5f68ee5f12304e850acafefb2b50789f1d08fe608",
+    "seed": 3051,
+    "found": [
+      "DATE"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB006",
+    "file": "VB006.docx",
+    "kind": "notice",
+    "split": "development",
+    "expected_codes": [
+      "MARGIN_LEFT"
+    ],
+    "sha256": "ee27f7d6ccb16dccfcf8c04b23438eba7fc45dbc9454074fb90daa8861225b09",
+    "seed": 3051,
+    "found": [
+      "MARGIN_LEFT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB007",
+    "file": "VB007.docx",
+    "kind": "proposal",
+    "split": "development",
+    "expected_codes": [
+      "FONT"
+    ],
+    "sha256": "89159506b66a39f24d76ee75e747cc5be2283c36dbeaa0c1f3b2bee4de75c7d2",
+    "seed": 3051,
+    "found": [
+      "FONT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB008",
+    "file": "VB008.docx",
+    "kind": "plan",
+    "split": "development",
+    "expected_codes": [
+      "RECIPIENT"
+    ],
+    "sha256": "14333ee66e3c4d1791e7ab691876739889708193db01e3389b8521888c69b973",
+    "seed": 3051,
+    "found": [
+      "RECIPIENT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB009",
+    "file": "VB009.docx",
+    "kind": "decision",
+    "split": "development",
+    "expected_codes": [
+      "NATIONAL"
+    ],
+    "sha256": "ab9d3ca694c0c7288b3188432ff07c5e4ffc1dc3439ee5168b98b6ab49696259",
+    "seed": 3051,
+    "found": [
+      "NATIONAL"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB010",
+    "file": "VB010.docx",
+    "kind": "notice",
+    "split": "development",
+    "expected_codes": [
+      "DATE"
+    ],
+    "sha256": "29ed4a5474bc7e583d7f5d9b2f74ecb80047b4839769035cf9977053c6cbc9b9",
+    "seed": 3051,
+    "found": [
+      "DATE"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB011",
+    "file": "VB011.docx",
+    "kind": "proposal",
+    "split": "development",
+    "expected_codes": [
+      "MARGIN_LEFT"
+    ],
+    "sha256": "17025fb06c7bc8f46e30ea0ce96c55940d9731ee1604ac767ae5291f8d491737",
+    "seed": 3051,
+    "found": [
+      "MARGIN_LEFT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB012",
+    "file": "VB012.docx",
+    "kind": "plan",
+    "split": "development",
+    "expected_codes": [
+      "FONT"
+    ],
+    "sha256": "375c4336fc041bf43844e36d5e67cc002e02827ffc28d17cc40a16f608da5acf",
+    "seed": 3051,
+    "found": [
+      "FONT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB013",
+    "file": "VB013.docx",
+    "kind": "decision",
+    "split": "development",
+    "expected_codes": [
+      "RECIPIENT"
+    ],
+    "sha256": "0506f827d1e9515a55c6dcf0414bb7a212a4783e6c5641b04e2a797f4992cfd3",
+    "seed": 3051,
+    "found": [
+      "RECIPIENT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB014",
+    "file": "VB014.docx",
+    "kind": "notice",
+    "split": "development",
+    "expected_codes": [
+      "NATIONAL"
+    ],
+    "sha256": "9fc6ee519ce904aa61a91aecc3daa32bcdfc216a3e6405f8381377d486cf3411",
+    "seed": 3051,
+    "found": [
+      "NATIONAL"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB015",
+    "file": "VB015.docx",
+    "kind": "proposal",
+    "split": "development",
+    "expected_codes": [
+      "DATE"
+    ],
+    "sha256": "0dda78d78338ed12bf03024337240364243cbd70d3c4f4dc32a7839b2da958a1",
+    "seed": 3051,
+    "found": [
+      "DATE"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB016",
+    "file": "VB016.docx",
+    "kind": "plan",
+    "split": "test",
+    "expected_codes": [
+      "MARGIN_LEFT"
+    ],
+    "sha256": "5d4ef22a4dfd5b9fa76be34974be8ef0c20c7452c86f1eae650f9ab2fbe48713",
+    "seed": 3051,
+    "found": [
+      "MARGIN_LEFT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB017",
+    "file": "VB017.docx",
+    "kind": "decision",
+    "split": "test",
+    "expected_codes": [
+      "FONT"
+    ],
+    "sha256": "87a9e9f15671b0b4b7169a077c3d26b5de55fdc6beebf1e6da5c1e26dea4e2a7",
+    "seed": 3051,
+    "found": [
+      "FONT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB018",
+    "file": "VB018.docx",
+    "kind": "notice",
+    "split": "test",
+    "expected_codes": [
+      "RECIPIENT"
+    ],
+    "sha256": "8302fe8563060ca302f300b05e8cda2b5417295d21e22dd4d22a69efa4fb8ee2",
+    "seed": 3051,
+    "found": [
+      "RECIPIENT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB019",
+    "file": "VB019.docx",
+    "kind": "proposal",
+    "split": "test",
+    "expected_codes": [
+      "NATIONAL"
+    ],
+    "sha256": "0c873566922fa61ed694f198300e8d40717d126eca3c631e5327e84e2232c58e",
+    "seed": 3051,
+    "found": [
+      "NATIONAL"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB020",
+    "file": "VB020.docx",
+    "kind": "plan",
+    "split": "test",
+    "expected_codes": [
+      "DATE"
+    ],
+    "sha256": "c8990269970d936e45d2af7c972c398f5d548ae99c0881ad00ddfe0d7c5ba243",
+    "seed": 3051,
+    "found": [
+      "DATE"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB021",
+    "file": "VB021.docx",
+    "kind": "decision",
+    "split": "test",
+    "expected_codes": [
+      "MARGIN_LEFT"
+    ],
+    "sha256": "1e0c8b95be3d7b898e73571219a5d15fce25776ae301201b201d3f533a4eecbb",
+    "seed": 3051,
+    "found": [
+      "MARGIN_LEFT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB022",
+    "file": "VB022.docx",
+    "kind": "notice",
+    "split": "test",
+    "expected_codes": [
+      "FONT"
+    ],
+    "sha256": "b2e9d503ab0c3811b49aa561be5d0e4fcf80a0c281bdf90f95a04302e22fa07d",
+    "seed": 3051,
+    "found": [
+      "FONT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB023",
+    "file": "VB023.docx",
+    "kind": "proposal",
+    "split": "test",
+    "expected_codes": [
+      "RECIPIENT"
+    ],
+    "sha256": "7561ef6a9d4a2099cdc5913d51e4e17b0d72dfa0d81450089d8ddf737ec4e805",
+    "seed": 3051,
+    "found": [
+      "RECIPIENT"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB024",
+    "file": "VB024.docx",
+    "kind": "plan",
+    "split": "test",
+    "expected_codes": [
+      "NATIONAL"
+    ],
+    "sha256": "0fe3c4d580adb47eef4c9f836df39274b3545639ebaaed08c66aa80e85e7c860",
+    "seed": 3051,
+    "found": [
+      "NATIONAL"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB025",
+    "file": "VB025.docx",
+    "kind": "decision",
+    "split": "test",
+    "expected_codes": [
+      "DATE"
+    ],
+    "sha256": "332dbc1ff53ee1a6767189463d9bd6c2ddf3c6e89cce60617e36396a7ef0ae03",
+    "seed": 3051,
+    "found": [
+      "DATE"
+    ],
+    "counts": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "clean": 0,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB026",
+    "file": "VB026.docx",
+    "kind": "notice",
+    "split": "development",
+    "expected_codes": [],
+    "sha256": "3334db0e3014188f33d5e583e05281df59ac45912eec3749ecc1bed4b0a6f26d",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB027",
+    "file": "VB027.docx",
+    "kind": "proposal",
+    "split": "development",
+    "expected_codes": [],
+    "sha256": "711affeedfc1b51258b0bdd54c13dc9af434d593674f21784b09ab34b58428dc",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB028",
+    "file": "VB028.docx",
+    "kind": "plan",
+    "split": "development",
+    "expected_codes": [],
+    "sha256": "12c5f97ddb559c47749d0c6020326e37cdeac704a7554aae664f21a0da901d19",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB029",
+    "file": "VB029.docx",
+    "kind": "decision",
+    "split": "development",
+    "expected_codes": [],
+    "sha256": "d8720bcd52443e51ed1a46c8d76c0e82c43d5a2a24a66aec3df985cfbdacb036",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB030",
+    "file": "VB030.docx",
+    "kind": "notice",
+    "split": "development",
+    "expected_codes": [],
+    "sha256": "2fa02c9b67ab4f876fb45c89d6a5c6a0f6ef1fdf242e42884725849dce8f4e84",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB031",
+    "file": "VB031.docx",
+    "kind": "proposal",
+    "split": "development",
+    "expected_codes": [],
+    "sha256": "45d981e64c86dda1136d8eaac46a5779b553ccbe359b69b2d81139299986c953",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB032",
+    "file": "VB032.docx",
+    "kind": "plan",
+    "split": "development",
+    "expected_codes": [],
+    "sha256": "de5fd445bccbaece65e4cb05f4a19b9e02411c609e554ed3a6f50f0dcfe1da6f",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB033",
+    "file": "VB033.docx",
+    "kind": "decision",
+    "split": "development",
+    "expected_codes": [],
+    "sha256": "96db9a2f0fde10e5f194210b855f6679991553e47363727d1b355bcaf0386972",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB034",
+    "file": "VB034.docx",
+    "kind": "notice",
+    "split": "development",
+    "expected_codes": [],
+    "sha256": "64023d6494cd32b067799c51fddad208d1d5c37ab159c70a35e5ac668b867768",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB035",
+    "file": "VB035.docx",
+    "kind": "proposal",
+    "split": "test",
+    "expected_codes": [],
+    "sha256": "6db8caef9caca1baf1b7e2781d58abc2ded0a3f3e952426fbcb8d5843863e3f2",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB036",
+    "file": "VB036.docx",
+    "kind": "plan",
+    "split": "test",
+    "expected_codes": [],
+    "sha256": "5a71cf5f75596ba512819a8a4702f10a159fd47e0604582448e3bc708a673ecd",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB037",
+    "file": "VB037.docx",
+    "kind": "decision",
+    "split": "test",
+    "expected_codes": [],
+    "sha256": "3493beab43cd22988fb3e2b9c097fdb0b5aeedaa48124bf9425a1df1575be4eb",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB038",
+    "file": "VB038.docx",
+    "kind": "notice",
+    "split": "test",
+    "expected_codes": [],
+    "sha256": "ee61226dee14c036ab60853059aaf732b494689a83e9e0de8d963b08480d17a9",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB039",
+    "file": "VB039.docx",
+    "kind": "proposal",
+    "split": "test",
+    "expected_codes": [],
+    "sha256": "d865440d75352fda45c73a7b938c549153598f8ff6d85e6c6ee47d8fe74af25c",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  },
+  {
+    "id": "VB040",
+    "file": "VB040.docx",
+    "kind": "plan",
+    "split": "test",
+    "expected_codes": [],
+    "sha256": "8f3146c400ee1de5acd11432afe713a629f38972a203837b3f721e6e269cef2c",
+    "seed": 3051,
+    "found": [],
+    "counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "clean": 1,
+      "false_alarm": 0
+    }
+  }
+]
