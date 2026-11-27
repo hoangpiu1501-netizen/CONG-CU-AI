@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+runtime/
+tmp/
+node_modules/
+dist/
+*.sqlite*
+*.log
+!evidence/*.log
