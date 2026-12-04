@@ -80,7 +80,7 @@ def evaluate():
                      'Extractive lexical RAG; no embedding or generative answer quality measured.','Live Ollama tested separately; not included in offline scores.']}
     dump(out/'evaluation.json',summary);dump(out/'rag_details.json',rag_rows);dump(out/'docx_details.json',doc_rows)
     dump(out/'threshold_calibration.json',candidates);dump(out/'agent_details.json',tasks)
-    dump(out/'concurrency.json',{'requests':50,'workers':20,'numbers':numbers,'duplicates':len(numbers)-len(set(numbers)),
+    dump(out/'concurrency.json',{'requests':50,'workers':20,'numbers':sorted(numbers),'duplicates':len(numbers)-len(set(numbers)),
          'incoming_external':{'requests':len(incoming),'workers':20,'numbers':sorted(incoming),'duplicates':len(incoming)-len(set(incoming))}})
     print(json.dumps(summary,ensure_ascii=False,indent=2))
 
