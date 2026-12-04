@@ -1,5 +1,11 @@
 # Changelog
 
+## Chưa phát hành — 04/12/2026
+
+- Dự thảo theo khung từng loại: Quyết định (căn cứ → `QUYẾT ĐỊNH:` → `Điều 1.`…), Tờ trình (`Nội dung đề nghị`), Kế hoạch (`Nội dung thực hiện`); giữ nguyên câu chữ người soạn; xem trước trên giao diện khớp tệp DOCX.
+- Kiểm tra thể thức: section thiếu khổ giấy hoặc lề được báo `PAGE_SIZE`/`MARGIN_*` thay vì lỗi 500.
+- Sinh lại 40 mẫu (`SEED=3051`) và bằng chứng; chỉ số đánh giá không đổi. 58 test.
+
 ## v1.0 — 27/11/2026, bản phần mềm cục bộ
 
 - Ứng dụng CK11 mới: FastAPI, SQLite, UI tiếng Việt; bốn loại dự thảo và xuất DOCX.
