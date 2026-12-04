@@ -4,7 +4,11 @@
 
 - Dự thảo theo khung từng loại: Quyết định (căn cứ → `QUYẾT ĐỊNH:` → `Điều 1.`…), Tờ trình (`Nội dung đề nghị`), Kế hoạch (`Nội dung thực hiện`); giữ nguyên câu chữ người soạn; xem trước trên giao diện khớp tệp DOCX.
 - Kiểm tra thể thức: section thiếu khổ giấy hoặc lề được báo `PAGE_SIZE`/`MARGIN_*` thay vì lỗi 500.
-- Sinh lại 40 mẫu (`SEED=3051`) và bằng chứng; chỉ số đánh giá không đổi. 58 test.
+- Sinh lại 40 mẫu (`SEED=3051`) và bằng chứng; chỉ số đánh giá không đổi.
+- Chặn văn bản mật: tệp DOCX có dòng dấu độ mật (thân, bảng, đầu/chân trang, textbox) bị từ chối `422`, không lưu tệp, ghi nhật ký `docx.refused`; dự thảo và yêu cầu agent có dấu độ mật cũng bị từ chối.
+- Sổ văn bản đến từ cơ quan khác: `POST /api/registry/incoming` ghi cơ quan gửi, số/ký hiệu gốc, ngày văn bản, ngày đến, trích yếu; dùng chung bộ đếm số đến; gửi lại trả số cũ. Đánh giá thêm 50 yêu cầu đồng thời: `0` trùng.
+- Giao diện: hiện lý do kiểm tra dữ liệu thay vì thông báo chung; font tiêu đề hiển thị đúng chữ có dấu.
+- 69 test (`evidence/pytest.txt`).
 
 ## v1.0 — 27/11/2026, bản phần mềm cục bộ
 
