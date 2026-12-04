@@ -73,7 +73,8 @@ sequenceDiagram
 | `POST /api/rag/ask`, `GET /api/knowledge` | Đã đăng nhập | Hỏi đáp căn cứ pháp lý có trích dẫn, từ chối ngoài phạm vi, cảnh báo hết hiệu lực | `200`, `401`, `422` |
 | `POST /api/agent/propose` | `editor` | Agent kiểm tra allowlist và tạo đề nghị lưu dự thảo kèm token xác nhận 5 phút | `200`, `401`, `422` |
 | `POST /api/agent/confirm` | `editor` (đúng chủ đề nghị) | Xác nhận token 1 lần để thực sự tạo bản ghi dự thảo trong CSDL | `201`, `401`, `403`, `409`, `422` |
-| `GET /api/registry`, `POST /api/registry` | Đọc: mọi vai trò; Ghi: `clerk` | Xem sổ đăng ký / Cấp số tự động văn bản đi (cần `approved`) và văn bản đến | `200`, `401`, `403`, `404`, `409`, `422` |
+| `GET /api/registry`, `POST /api/registry` | Đọc: mọi vai trò; Ghi: `clerk` | Xem sổ đăng ký (gồm văn bản đến từ ngoài) / Cấp số tự động văn bản đi (cần `approved`) và văn bản đến nội bộ | `200`, `401`, `403`, `404`, `409`, `422` |
+| `POST /api/registry/incoming` | `clerk` | Ghi sổ văn bản đến từ cơ quan khác (cơ quan gửi, số/ký hiệu gốc, ngày văn bản, ngày đến, trích yếu); số đến dùng chung bộ đếm `incoming`; gửi lại cùng văn bản trả số cũ | `201`, `200` (đã có), `401`, `403`, `422` |
 | `POST /api/automation/run` | `clerk` | Chạy tác vụ nhắc việc idempotent theo ngày/văn bản/bước; quá 48h vào `exception` | `200`, `401`, `403` |
 | `GET /api/queue`, `GET /api/audit`, `GET /api/stats` | Đã đăng nhập | Xem hàng đợi nhắc việc/ngoại lệ, nhật ký bất biến và thống kê biểu đồ | `200`, `401` |
 | `GET /api/samples`, `GET /api/samples/{name}` | Đã đăng nhập | Danh sách và tải tệp trong 40 văn bản `.docx` mô phỏng (`VB001..VB040`) | `200`, `401`, `404` |
@@ -86,6 +87,7 @@ Tài liệu OpenAPI tương tác: `/docs`; lược đồ JSON: `/openapi.json`. 
 erDiagram
   DOCUMENTS ||--o{ REGISTRY : registered
   DOCUMENTS ||--o{ QUEUE : reminds
+  SEQUENCES ||--o{ INCOMING_DOCUMENTS : numbers
   DOCUMENTS {
     int id PK
     text kind "CHECK in (decision,notice,proposal,plan)"
@@ -102,6 +104,18 @@ erDiagram
     int year
     text direction "CHECK in (incoming,outgoing)"
     int number "CHECK number>0, UNIQUE(year,direction,number)"
+    text created_at
+  }
+  INCOMING_DOCUMENTS {
+    int id PK
+    int year "CHECK between 2000 and 2200"
+    int number "CHECK number>0, UNIQUE(year,number)"
+    text sender "CHECK length(trim)>0"
+    text original_number "UNIQUE(sender,original_number,issued_on)"
+    text issued_on
+    text received_on "CHECK received_on>=issued_on"
+    text subject
+    text created_by
     text created_at
   }
   SEQUENCES {
@@ -135,7 +149,7 @@ erDiagram
   }
 ```
 
-- **Chống cấp trùng số khi đồng thời:** `Database.connect(write=True)` mở giao dịch `BEGIN IMMEDIATE` để khóa ghi trước khi đọc/cập nhật bảng `sequences(year, direction, value)` và chèn vào `registry` có ràng buộc `UNIQUE(year, direction, number)` và `UNIQUE(document_id, direction)`.
+- **Chống cấp trùng số khi đồng thời:** `Database.connect(write=True)` mở giao dịch `BEGIN IMMEDIATE` để khóa ghi trước khi đọc/cập nhật bảng `sequences(year, direction, value)` và chèn vào `registry` có ràng buộc `UNIQUE(year, direction, number)` và `UNIQUE(document_id, direction)`. Văn bản đến từ cơ quan khác vào bảng `incoming_documents` nhưng lấy số từ cùng bộ đếm `(year, 'incoming')` trong cùng giao dịch, nên hai đường ghi sổ đến không thể trùng số (`tests/test_incoming.py`: 40 yêu cầu đồng thời → 40 số duy nhất).
 - **Chống phát hành trái phép ở tầng CSDL:** Cột `documents.status` có `CHECK(status IN ('draft','submitted','reviewed','approved'))`; mọi câu lệnh SQL cố ghi trạng thái `'published'` đều bị SQLite từ chối với `IntegrityError`.
 - **Nhật ký bất biến (Append-only Audit):** Hai trigger `audit_no_update` và `audit_no_delete` chặn mọi câu lệnh `UPDATE` và `DELETE` trên bảng `audit`.
 

@@ -17,6 +17,12 @@ CREATE TABLE IF NOT EXISTS registry(
  id INTEGER PRIMARY KEY, document_id INTEGER NOT NULL REFERENCES documents(id), year INTEGER NOT NULL,
  direction TEXT NOT NULL CHECK(direction IN ('incoming','outgoing')), number INTEGER NOT NULL CHECK(number>0),
  created_at TEXT NOT NULL, UNIQUE(year,direction,number), UNIQUE(document_id,direction));
+CREATE TABLE IF NOT EXISTS incoming_documents(
+ id INTEGER PRIMARY KEY, year INTEGER NOT NULL CHECK(year BETWEEN 2000 AND 2200), number INTEGER NOT NULL CHECK(number>0),
+ sender TEXT NOT NULL CHECK(length(trim(sender))>0), original_number TEXT NOT NULL CHECK(length(trim(original_number))>0),
+ issued_on TEXT NOT NULL, received_on TEXT NOT NULL CHECK(received_on>=issued_on),
+ subject TEXT NOT NULL CHECK(length(trim(subject))>0), created_by TEXT NOT NULL, created_at TEXT NOT NULL,
+ UNIQUE(year,number), UNIQUE(sender,original_number,issued_on));
 CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, role TEXT NOT NULL,
  expires_at REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS proposals(token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, payload TEXT NOT NULL,

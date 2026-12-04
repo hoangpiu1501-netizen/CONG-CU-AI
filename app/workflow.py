@@ -26,6 +26,11 @@ def transition(db,doc_id,action,user,note=''):
         audit(c,user['user_id'],'workflow.'+action,doc_id,note)
         return get_document(c,doc_id)
 
+def next_number(c,year,direction):
+    """Counter per (year, direction); callers hold BEGIN IMMEDIATE, so no two writers read the same value."""
+    c.execute('INSERT INTO sequences(year,direction,value) VALUES(?,?,1) ON CONFLICT(year,direction) DO UPDATE SET value=value+1',(year,direction))
+    return c.execute('SELECT value FROM sequences WHERE year=? AND direction=?',(year,direction)).fetchone()[0]
+
 def register(db,doc_id,direction,user):
     if user['role']!='clerk': raise HTTPException(403,'Chỉ văn thư được đăng ký')
     year=datetime.now(timezone(timedelta(hours=7))).year
@@ -34,11 +39,24 @@ def register(db,doc_id,direction,user):
         existing=c.execute('SELECT * FROM registry WHERE document_id=? AND direction=?',(doc_id,direction)).fetchone()
         if existing: return dict(existing)
         if direction=='outgoing' and d['status']!='approved': raise HTTPException(409,'Văn bản đi chưa được duyệt đầy đủ')
-        c.execute('INSERT INTO sequences(year,direction,value) VALUES(?,?,1) ON CONFLICT(year,direction) DO UPDATE SET value=value+1',(year,direction))
-        number=c.execute('SELECT value FROM sequences WHERE year=? AND direction=?',(year,direction)).fetchone()[0]
+        number=next_number(c,year,direction)
         row=c.execute('INSERT INTO registry(document_id,year,direction,number,created_at) VALUES(?,?,?,?,?)',(doc_id,year,direction,number,now()))
         audit(c,user['user_id'],'registry.'+direction,doc_id,str(number))
         return dict(c.execute('SELECT * FROM registry WHERE id=?',(row.lastrowid,)).fetchone())
+
+def register_incoming(db,data,user):
+    """Văn bản đến từ cơ quan khác. Returns (row, created). Shares the 'incoming' counter with register()."""
+    if user['role']!='clerk': raise HTTPException(403,'Chỉ văn thư được đăng ký')
+    year=datetime.now(timezone(timedelta(hours=7))).year
+    key=(data['sender'],data['original_number'],str(data['issued_on']))
+    with db.connect(write=True) as c:
+        row=c.execute('SELECT * FROM incoming_documents WHERE sender=? AND original_number=? AND issued_on=?',key).fetchone()
+        if row: return dict(row),False
+        number=next_number(c,year,'incoming')
+        cur=c.execute('INSERT INTO incoming_documents(year,number,sender,original_number,issued_on,received_on,subject,created_by,created_at) '
+                      'VALUES(?,?,?,?,?,?,?,?,?)',(year,number,*key,str(data['received_on']),data['subject'],user['user_id'],now()))
+        audit(c,user['user_id'],'registry.incoming_external',cur.lastrowid,str(number))
+        return dict(c.execute('SELECT * FROM incoming_documents WHERE id=?',(cur.lastrowid,)).fetchone()),True
 
 def run_reminders(db,day=None):
     day=day or datetime.now(timezone(timedelta(hours=7))).date().isoformat()

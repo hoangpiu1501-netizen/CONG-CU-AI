@@ -10,9 +10,9 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from .db import Database, now, audit, insert_draft, serialize
-from .models import Draft, Login, Transition, Registration, Question, Proposal, Confirmation
+from .models import Draft, Login, Transition, Registration, Incoming, Question, Proposal, Confirmation
 from .docx_tools import build_docx, inspect_docx, LABEL, ConfidentialDocument
-from .workflow import get_document, transition, register, run_reminders
+from .workflow import get_document, transition, register, register_incoming, run_reminders
 from .rag import Retriever
 from . import agent, llm
 
@@ -187,11 +187,22 @@ def create_app(db_path=None):
     def registration(body:Registration,request:Request):
         return register(db,body.document_id,body.direction,user(request))
 
+    @app.post('/api/registry/incoming',status_code=201,responses={200:{'description':'Đã có trong sổ: trả lại số đến đã cấp'}})
+    def incoming(body:Incoming,request:Request):
+        row,created=register_incoming(db,body.model_dump(mode='json'),user(request))
+        return JSONResponse(row,status_code=201 if created else 200)
+
     @app.get('/api/registry')
     def registry(request:Request):
         user(request)
         with db.connect() as c:
-            return [dict(x) for x in c.execute('SELECT r.*,d.title,d.kind FROM registry r JOIN documents d ON r.document_id=d.id ORDER BY r.id DESC LIMIT 500')]
+            return [dict(x) for x in c.execute(
+              'SELECT r.id,r.year,r.direction,r.number,r.created_at,r.document_id,d.title,d.kind,'
+              ' NULL AS sender,NULL AS original_number,NULL AS issued_on,NULL AS received_on'
+              ' FROM registry r JOIN documents d ON r.document_id=d.id'
+              " UNION ALL SELECT i.id,i.year,'incoming',i.number,i.created_at,NULL,i.subject,NULL,"
+              ' i.sender,i.original_number,i.issued_on,i.received_on FROM incoming_documents i'
+              ' ORDER BY created_at DESC LIMIT 500')]
 
     @app.post('/api/automation/run')
     def automation(request:Request):
@@ -214,7 +225,7 @@ def create_app(db_path=None):
             rows=c.execute('SELECT status,COUNT(*) AS n FROM documents GROUP BY status').fetchall()
             checks=c.execute('SELECT COUNT(*) AS n,COALESCE(SUM(issue_count),0) AS issues,COALESCE(SUM(issue_count=0),0) AS passed FROM checks').fetchone()
             return {'by_status':[dict(x) for x in rows],'total':sum(x['n'] for x in rows),'checks':dict(checks),
-                    'registered':c.execute('SELECT COUNT(*) FROM registry').fetchone()[0],
+                    'registered':c.execute('SELECT (SELECT COUNT(*) FROM registry)+(SELECT COUNT(*) FROM incoming_documents)').fetchone()[0],
                     'pending':c.execute("SELECT COUNT(*) FROM documents WHERE status IN ('submitted','reviewed')").fetchone()[0]}
 
     @app.get('/api/samples')

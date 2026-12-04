@@ -66,6 +66,7 @@ Tài liệu hướng dẫn từng chức năng theo đúng cấu trúc: **Mục 
      - Chuyển góc phải sang vai trò `Lãnh đạo`: mở văn bản → bấm **Chấp thuận dự thảo →** (trạng thái chuyển sang `Đã chấp thuận`). Có thể bấm **Tải DOCX ↓** bất kỳ lúc nào (tệp luôn giữ nhãn dự thảo, không tự phát hành).
   2. Chuyển góc phải sang vai trò `Văn thư` → vào mục **Sổ văn bản**:
      - Chọn văn bản đã được chấp thuận, chọn chiều **Văn bản đi (cần chấp thuận)** hoặc **Văn bản đến (ghi nhận)**, rồi bấm **Cấp số & ghi sổ**.
+     - **Văn bản đến từ cơ quan khác:** ở khung **Ghi sổ văn bản đến từ cơ quan khác**, nhập **Cơ quan gửi**, **Số, ký hiệu gốc**, **Ngày văn bản**, **Ngày đến**, **Trích yếu** rồi bấm **Cấp số đến & ghi sổ**. Ngày đến không được trước ngày văn bản; trích yếu là dấu độ mật bị từ chối. Ghi lại cùng cơ quan gửi, số/ký hiệu và ngày văn bản trả về số đến đã cấp.
      - Bảng **Văn bản đã đăng ký** hiển thị số đăng ký dạng `001/2026`. Nếu bấm cấp số lặp lại cho cùng văn bản và chiều, hệ thống trả lại đúng số đã cấp, không sinh số trùng.
   3. Vào mục **Nhật ký & nhắc việc**:
      - Bấm **↻ Chạy nhắc việc** (vai trò `Văn thư`) để quét các văn bản đang chờ duyệt. Bấm lần 2 liên tiếp sẽ báo `Tạo 0 nhắc việc mới` (chạy lại an toàn).
