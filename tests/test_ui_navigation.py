@@ -76,3 +76,28 @@ def test_late_view_does_not_overwrite_current_view(page):
     assert page.locator('#draft-form').count() == 1
     assert page.text_content('#crumb') == 'Soạn dự thảo'
     assert page.locator('text=Nhật ký rõ ràng').count() == 0
+
+
+def test_late_answer_after_leaving_view_shows_no_error(page):
+    held = []
+
+    def hold(route):
+        held.append(route)
+
+    page.route('**/api/rag/ask', hold)
+    page.click('nav button[data-go="rag"]')
+    page.fill('#question', 'Lề trái của văn bản là bao nhiêu?')
+    page.evaluate("document.querySelector('#rag-form').requestSubmit()")
+    deadline = time.monotonic() + 5
+    while not held and time.monotonic() < deadline:
+        page.wait_for_timeout(50)
+    assert held, 'câu hỏi phải đang chờ trả lời'
+    page.click('nav button[data-go="draft"]')
+    page.wait_for_selector('#draft-form')
+    for route in held:
+        route.continue_()
+    page.unroute('**/api/rag/ask', hold)
+    page.wait_for_load_state('networkidle')
+    page.wait_for_timeout(300)
+    assert page.locator('#draft-form').count() == 1
+    assert page.locator('#toast.error').count() == 0, page.text_content('#toast')
