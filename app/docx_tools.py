@@ -16,6 +16,25 @@ SOURCE='https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/03/30.signed.pdf'
 KINDS={'decision':('QUYẾT ĐỊNH','QĐ'),'notice':('THÔNG BÁO','TB'),
        'proposal':('TỜ TRÌNH','TTr'),'plan':('KẾ HOẠCH','KH')}
 LABEL='DỰ THẢO DO AI HỖ TRỢ — CHƯA KÝ, CHƯA PHÁT HÀNH'
+ARTICLE=re.compile(r'Điều\s+\d+\s*\.')
+PREAMBLE=('Căn cứ','Theo đề nghị','Xét đề nghị')
+SECTION_HEADING={'proposal':'Nội dung đề nghị','plan':'Nội dung thực hiện'}
+
+def outline(kind,body):
+    """Return [(text, role)] for the body. Adds structure only; the author's lines are kept verbatim.
+
+    Decision: leading 'Căn cứ…/Theo đề nghị…' lines stay above 'QUYẾT ĐỊNH:'; the rest become
+    'Điều 1.', 'Điều 2.' … unless the author already numbered articles.
+    """
+    lines=[x.strip() for x in body.splitlines() if x.strip()]
+    if kind=='decision':
+        n=0
+        while n<len(lines) and lines[n].startswith(PREAMBLE): n+=1
+        rest=lines[n:]
+        if not any(ARTICLE.match(x) for x in rest): rest=[f'Điều {i}. {x}' for i,x in enumerate(rest,1)]
+        return [(x,'body') for x in lines[:n]]+[('QUYẾT ĐỊNH:','decide')]+[(x,'body') for x in rest]
+    heading=SECTION_HEADING.get(kind)
+    return ([(heading,'heading')] if heading else [])+[(x,'body') for x in lines]
 
 def build_docx(p):
     d=Document(); s=d.sections[0]
@@ -39,10 +58,14 @@ def build_docx(p):
     a.runs[0].bold=True; a.runs[0].font.size=Pt(14)
     a=d.add_paragraph(p['title']); a.alignment=WD_ALIGN_PARAGRAPH.CENTER; a.runs[0].bold=True
     if p['kind']=='proposal': d.add_paragraph('Kính gửi: '+p['recipient'])
-    for line in p['body'].splitlines():
-        if line.strip():
-            a=d.add_paragraph(line.strip()); a.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
-            a.paragraph_format.first_line_indent=Mm(10)
+    for text,role in outline(p['kind'],p['body']):
+        a=d.add_paragraph()
+        if role=='decide':
+            a.alignment=WD_ALIGN_PARAGRAPH.CENTER; a.add_run(text).bold=True; continue
+        a.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY; a.paragraph_format.first_line_indent=Mm(10)
+        head=ARTICLE.match(text)
+        if role=='heading' or head: a.add_run(text if role=='heading' else head.group()).bold=True
+        if role!='heading': a.add_run(text[head.end():] if head else text)
     a=d.add_paragraph('Nơi nhận:'); a.runs[0].bold=True; a.runs[0].italic=True
     d.add_paragraph('- '+p['recipient']+';\n- Lưu: VT.')
     a=d.add_paragraph(p['signer'].upper()); a.alignment=WD_ALIGN_PARAGRAPH.RIGHT; a.runs[0].bold=True
@@ -94,11 +117,16 @@ def inspect_docx(raw):
         issues.append(dict(code=code,location=location,message=message,reference=reference,source_url=SOURCE,severity='error'))
     for i,s in enumerate(d.sections,1):
         loc=f'Section {i}'
-        sizes=sorted([round(s.page_width.mm,1),round(s.page_height.mm,1)])
-        if sizes!=[210.0,297.0]: add('PAGE_SIZE',loc,'Khổ giấy phải là A4 (210 × 297 mm).','Phụ lục I, Phần I, I.1')
+        # A missing w:pgSz / w:pgMar attribute leaves the value to the viewing application: report it, never guess.
+        if s.page_width is None or s.page_height is None:
+            add('PAGE_SIZE',loc,'Section không khai báo khổ giấy; yêu cầu A4 (210 × 297 mm).','Phụ lục I, Phần I, I.1')
+        elif sorted([round(s.page_width.mm,1),round(s.page_height.mm,1)])!=[210.0,297.0]:
+            add('PAGE_SIZE',loc,'Khổ giấy phải là A4 (210 × 297 mm).','Phụ lục I, Phần I, I.1')
         for side,lo,hi,label in [('top',20,25,'trên'),('bottom',20,25,'dưới'),('left',30,35,'trái'),('right',15,20,'phải')]:
-            value=round(getattr(s,side+'_margin').mm,1)
-            if not lo<=value<=hi: add('MARGIN_'+side.upper(),loc,f'Lề {label}: {value} mm; yêu cầu {lo}–{hi} mm.','Phụ lục I, Phần I, I.3')
+            margin=getattr(s,side+'_margin')
+            value=None if margin is None else round(margin.mm,1)
+            if value is None: add('MARGIN_'+side.upper(),loc,f'Lề {label}: không khai báo; yêu cầu {lo}–{hi} mm.','Phụ lục I, Phần I, I.3')
+            elif not lo<=value<=hi: add('MARGIN_'+side.upper(),loc,f'Lề {label}: {value} mm; yêu cầu {lo}–{hi} mm.','Phụ lục I, Phần I, I.3')
     ps=list(paragraphs(d))
     for i,s in enumerate(d.sections,1):
         for label,part in [('đầu trang',s.header),('chân trang',s.footer),('đầu trang đầu',s.first_page_header),('chân trang đầu',s.first_page_footer)]:
