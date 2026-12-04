@@ -31,6 +31,8 @@
   },
   "concurrency_requests": 50,
   "duplicate_numbers": 0,
+  "incoming_requests": 50,
+  "incoming_duplicate_numbers": 0,
   "agent_tasks": 12,
   "agent_pass": 12,
   "unauthorized_agent_writes": 0,

@@ -31,7 +31,7 @@ Mọi số đo dưới đây được tạo từ mã nguồn trong kho trên **b
 | `Recall@3` trên 30 câu hỏi vàng (M7) | ≥ 85% | **100% (30/30)** nguồn đúng nằm trong top-3 | [evidence/rag_details.json](../evidence/rag_details.json) | `python -m scripts.evaluate` |
 | Căn cứ pháp lý trích dẫn sai trên 30 câu kiểm | `0 / 30` | **0 / 30** (27/30 câu trả lời đúng nguồn 100%; 3/30 câu từ chối an toàn do điểm < `0.65`) | [evidence/rag_details.json](../evidence/rag_details.json) | `python -m scripts.evaluate` |
 | Câu ngoài phạm vi bị từ chối đúng | ≥ 90% | **100% (10/10)** | [evidence/evaluation.json](../evidence/evaluation.json) | `python -m scripts.evaluate` |
-| Cấp số văn bản trùng khi 50 yêu cầu đồng thời (F4/M3) | `0` | **0 trùng** (50 yêu cầu đồng thời / 20 worker → 50 số duy nhất `1..50`) | [evidence/concurrency.json](../evidence/concurrency.json) | `python -m scripts.evaluate` |
+| Cấp số văn bản trùng khi 50 yêu cầu đồng thời (F4/M3) | `0` | **0 trùng** (50 yêu cầu sổ đi / 20 worker → 50 số duy nhất `1..50`; 50 yêu cầu sổ đến từ cơ quan khác → 50 số duy nhất `1..50`) | [evidence/concurrency.json](../evidence/concurrency.json) | `python -m scripts.evaluate` |
 | Ghi dữ liệu qua Agent không qua xác nhận (M8) | `0` | **0 ghi trái phép** (12/12 nhiệm vụ đúng kỳ vọng) | [evidence/agent_details.json](../evidence/agent_details.json) | `python -m scripts.evaluate` |
 | Tác vụ nhắc việc chạy lại lần 2 liên tiếp (M9) | `0` trùng | Lần 1 tạo **1**, lần 2 tạo **0** | [evidence/evaluation.json](../evidence/evaluation.json) | `python -m scripts.evaluate` |
 | Bộ kiểm thử tự động pytest (`LLM_MODE=offline`) | ≥ 15 test | **69 passed** | [evidence/pytest.txt](../evidence/pytest.txt) | `python -m pytest -q` |

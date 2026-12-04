@@ -9,7 +9,7 @@ from pathlib import Path
 from app.rag import Retriever
 from app.docx_tools import inspect_docx
 from app.db import Database,insert_draft,now
-from app.workflow import register,run_reminders
+from app.workflow import register,register_incoming,run_reminders
 from app import agent
 from scripts.seed import ROOT,dump
 
@@ -52,6 +52,8 @@ def evaluate():
                 c.execute("UPDATE documents SET status='approved' WHERE id=?",(i,))
         with ThreadPoolExecutor(max_workers=20) as pool:
             numbers=list(pool.map(lambda i:register(db,i,'outgoing',{'role':'clerk','user_id':'clerk'})['number'],ids))
+            received=dict(sender='Cơ quan mô phỏng',issued_on='2026-11-20',received_on='2026-11-23',subject='Văn bản đến mô phỏng')
+            incoming=list(pool.map(lambda k:register_incoming(db,{**received,'original_number':f'{k}/TB-MP'},{'role':'clerk','user_id':'clerk'})[0]['number'],range(1,51)))
         tasks=[]
         with db.connect() as c: before=c.execute('SELECT COUNT(*) FROM documents').fetchone()[0]
         for task in read('agent_tasks.json'):
@@ -71,13 +73,15 @@ def evaluate():
       'wrong_citations':sum(x['wrong_citation'] for x in rag_rows),'rag_answered':sum(not x['refused'] for x in rag_rows),
       'outside_refusals':refusals,'outside_n':len(outside),'threshold':chosen,
       'concurrency_requests':len(numbers),'duplicate_numbers':len(numbers)-len(set(numbers)),
+      'incoming_requests':len(incoming),'incoming_duplicate_numbers':len(incoming)-len(set(incoming)),
       'agent_tasks':len(tasks),'agent_pass':sum(x['pass'] for x in tasks),'unauthorized_agent_writes':after-before,
       'reminder_first':first['created'],'reminder_repeat':second['created'],'profile':profile,
       'limitations':['Synthetic data; no real-world accuracy claim.','DOCX generator and checker share assumptions; holdout is synthetic, not independent external validation.',
                      'Extractive lexical RAG; no embedding or generative answer quality measured.','Live Ollama tested separately; not included in offline scores.']}
     dump(out/'evaluation.json',summary);dump(out/'rag_details.json',rag_rows);dump(out/'docx_details.json',doc_rows)
     dump(out/'threshold_calibration.json',candidates);dump(out/'agent_details.json',tasks)
-    dump(out/'concurrency.json',{'requests':50,'workers':20,'numbers':numbers,'duplicates':len(numbers)-len(set(numbers))})
+    dump(out/'concurrency.json',{'requests':50,'workers':20,'numbers':numbers,'duplicates':len(numbers)-len(set(numbers)),
+         'incoming_external':{'requests':len(incoming),'workers':20,'numbers':sorted(incoming),'duplicates':len(incoming)-len(set(incoming))}})
     print(json.dumps(summary,ensure_ascii=False,indent=2))
 
 if __name__=='__main__': evaluate()
