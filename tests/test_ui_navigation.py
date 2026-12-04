@@ -6,6 +6,7 @@ CI installs requirements-lock.txt only; install requirements-dev.txt to run it.
 import socket
 import threading
 import time
+from datetime import datetime, timezone
 
 import pytest
 
@@ -35,23 +36,33 @@ def server(tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def page(server):
+def browser(server):
     with sync_api.sync_playwright() as pw:
         try:
-            browser = pw.chromium.launch(channel='chrome', headless=True)
+            chrome = pw.chromium.launch(channel='chrome', headless=True)
         except sync_api.Error as exc:
             pytest.skip(f'Chrome không khả dụng: {exc.message.splitlines()[0]}')
-        p = browser.new_page()
-        p.set_default_timeout(10000)
-        errors = []
-        p.on('pageerror', lambda e: errors.append(str(e)))
-        p.goto(server)
-        p.select_option('#login-role', 'editor')
-        p.click('#login-btn')
-        p.wait_for_selector('text=Chào bạn, bắt đầu một ngày hiệu quả.')
-        yield p
-        browser.close()
-        assert errors == []
+        yield chrome
+        chrome.close()
+
+
+def open_app(p, server, role='editor'):
+    errors = []
+    p.set_default_timeout(10000)
+    p.on('pageerror', lambda e: errors.append(str(e)))
+    p.goto(server)
+    p.select_option('#login-role', role)
+    p.click('#login-btn')
+    p.wait_for_selector('text=Chào bạn, bắt đầu một ngày hiệu quả.')
+    return errors
+
+
+@pytest.fixture
+def page(server, browser):
+    p = browser.new_page()
+    errors = open_app(p, server)
+    yield p
+    assert errors == []
 
 
 def test_late_view_does_not_overwrite_current_view(page):
@@ -101,3 +112,22 @@ def test_late_answer_after_leaving_view_shows_no_error(page):
     page.wait_for_timeout(300)
     assert page.locator('#draft-form').count() == 1
     assert page.locator('#toast.error').count() == 0, page.text_content('#toast')
+
+
+def test_incoming_form_uses_local_date_and_vietnamese_format(server, browser):
+    context = browser.new_context(timezone_id='Asia/Ho_Chi_Minh')
+    p = context.new_page()
+    p.clock.set_fixed_time(datetime(2026, 12, 4, 23, 0, tzinfo=timezone.utc))  # 06:00 ngày 05/12 giờ Việt Nam
+    errors = open_app(p, server, 'clerk')
+    p.click('nav button[data-go="registry"]')
+    p.wait_for_selector('#incoming-form')
+    assert p.input_value('#in-issued_on') == '2026-12-05'
+    assert p.input_value('#in-received_on') == '2026-12-05'
+    for key, value in [('sender', 'Sở Nội vụ (mô phỏng)'), ('original_number', '125/SNV-VP'),
+                       ('issued_on', '2026-11-20'), ('received_on', '2026-11-23'), ('subject', 'V/v thử ngày đến')]:
+        p.fill(f'#in-{key}', value)
+    p.click('#register-incoming')
+    p.wait_for_selector('text=125/SNV-VP · Sở Nội vụ')
+    assert 'ngày đến 23/11/2026' in p.text_content('#content')
+    context.close()
+    assert errors == []
