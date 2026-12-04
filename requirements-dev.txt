@@ -1,0 +1,3 @@
+-r requirements-lock.txt
+# Kiểm giao diện (tests/test_ui_navigation.py, scripts/browser_demo.py); dùng Chrome đã cài trên máy
+playwright==1.65.3

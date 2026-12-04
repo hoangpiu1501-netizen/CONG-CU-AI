@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 FOLDERS=['app','web','data','scripts','tests','docs','media','evidence','.github']
-FILES=['README.md','AGENTS.md','spec.md','requirements.txt','requirements-lock.txt','.env.example',
+FILES=['README.md','AGENTS.md','spec.md','requirements.txt','requirements-lock.txt','requirements-dev.txt','.env.example',
        '.gitignore','.dockerignore','Dockerfile','docker-compose.yml','pytest.ini','run.py','LICENSE','CHANGELOG.md']
 def package():
     dest=ROOT/'dist';dest.mkdir(exist_ok=True)
