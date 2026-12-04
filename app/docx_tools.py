@@ -11,6 +11,7 @@ from docx.shared import Mm, Pt
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from .policy import MESSAGE, confidential_mark
 
 SOURCE='https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/03/30.signed.pdf'
 KINDS={'decision':('QUYẾT ĐỊNH','QĐ'),'notice':('THÔNG BÁO','TB'),
@@ -19,6 +20,16 @@ LABEL='DỰ THẢO DO AI HỖ TRỢ — CHƯA KÝ, CHƯA PHÁT HÀNH'
 ARTICLE=re.compile(r'Điều\s+\d+\s*\.')
 PREAMBLE=('Căn cứ','Theo đề nghị','Xét đề nghị')
 SECTION_HEADING={'proposal':'Nội dung đề nghị','plan':'Nội dung thực hiện'}
+
+class ConfidentialDocument(ValueError):
+    """Raised before any checking: the system does not process classified documents."""
+
+def all_paragraph_texts(d):
+    """Every w:p in the body (tables and textboxes included), headers and footers."""
+    roots=[d.element.body]+[part.element for part in d.part.package.iter_parts()
+                            if re.search(r'/word/(header|footer)\d*\.xml$',str(part.partname))]
+    for root in roots:
+        for para in root.iter(qn('w:p')): yield ''.join(t.text or '' for t in para.iter(qn('w:t')))
 
 def outline(kind,body):
     """Return [(text, role)] for the body. Adds structure only; the author's lines are kept verbatim.
@@ -112,6 +123,7 @@ def inspect_docx(raw):
         d=Document(BytesIO(raw))
     except Exception as exc:
         raise ValueError('DOCX không hợp lệ hoặc vượt giới hạn an toàn') from exc
+    if confidential_mark(all_paragraph_texts(d)): raise ConfidentialDocument(MESSAGE)
     issues=[]
     def add(code,location,message,reference):
         issues.append(dict(code=code,location=location,message=message,reference=reference,source_url=SOURCE,severity='error'))

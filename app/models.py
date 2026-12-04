@@ -1,6 +1,7 @@
 from datetime import date
 from typing import Literal
-from pydantic import BaseModel, Field, ConfigDict, field_validator
+from pydantic import BaseModel, Field, ConfigDict, field_validator, model_validator
+from .policy import MESSAGE, confidential_mark
 
 Role = Literal['editor','reviewer','leader','clerk']
 Kind = Literal['decision','notice','proposal','plan']
@@ -21,6 +22,10 @@ class Draft(BaseModel):
         if '\n' in value or '\r' in value:
             raise ValueError('Trường này phải nằm trên một dòng')
         return value
+    @model_validator(mode='after')
+    def not_classified(self):
+        if confidential_mark([self.title,*self.body.splitlines()]): raise ValueError(MESSAGE)
+        return self
 
 class Login(BaseModel):
     role: Role

@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from .db import Database, now, audit, insert_draft, serialize
 from .models import Draft, Login, Transition, Registration, Question, Proposal, Confirmation
-from .docx_tools import build_docx, inspect_docx, LABEL
+from .docx_tools import build_docx, inspect_docx, LABEL, ConfidentialDocument
 from .workflow import get_document, transition, register, run_reminders
 from .rag import Retriever
 from . import agent, llm
@@ -158,6 +158,9 @@ def create_app(db_path=None):
         await file.close()
         if len(raw)>5*1024*1024: raise HTTPException(413,'Giới hạn 5 MiB mỗi tệp')
         try: result=inspect_docx(raw)
+        except ConfidentialDocument as e:
+            with db.connect(write=True) as c: audit(c,u['user_id'],'docx.refused',detail='classification mark; file not retained')
+            raise HTTPException(422,str(e)) from e
         except ValueError as e: raise HTTPException(422,str(e)) from e
         with db.connect(write=True) as c:
             c.execute('INSERT INTO checks(at,issue_count) VALUES(?,?)',(now(),result['issue_count']))

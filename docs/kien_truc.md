@@ -69,7 +69,7 @@ sequenceDiagram
 | `GET /api/documents/{id}`, `PUT /api/documents/{id}` | Đọc: mọi vai trò; Sửa: `editor` sở hữu khi `status='draft'` | Xem chi tiết / Cập nhật dự thảo chưa trình | `200`, `401`, `403`, `404`, `409`, `422` |
 | `POST /api/documents/{id}/transition` | Theo bước (`editor` / `reviewer` / `leader`) | Chuyển bước `submit` → `review` → `approve` hoặc `return` (bắt buộc ghi lý do) | `200`, `401`, `403`, `404`, `409`, `422` |
 | `GET /api/documents/{id}/download` | Đã đăng nhập | Xuất tệp `.docx` theo thể thức NĐ30, luôn gắn nhãn dự thảo AI hỗ trợ | `200`, `401`, `404` |
-| `POST /api/check` | Đã đăng nhập | Kiểm tra thể thức tệp `.docx` tải lên (≤ 5 MiB) trong bộ nhớ, trả vị trí & điều khoản | `200`, `401`, `413`, `422` |
+| `POST /api/check` | Đã đăng nhập | Kiểm tra thể thức tệp `.docx` tải lên (≤ 5 MiB) trong bộ nhớ, trả vị trí & điều khoản; từ chối `422` tệp có dấu độ mật (ghi `docx.refused`) | `200`, `401`, `413`, `422` |
 | `POST /api/rag/ask`, `GET /api/knowledge` | Đã đăng nhập | Hỏi đáp căn cứ pháp lý có trích dẫn, từ chối ngoài phạm vi, cảnh báo hết hiệu lực | `200`, `401`, `422` |
 | `POST /api/agent/propose` | `editor` | Agent kiểm tra allowlist và tạo đề nghị lưu dự thảo kèm token xác nhận 5 phút | `200`, `401`, `422` |
 | `POST /api/agent/confirm` | `editor` (đúng chủ đề nghị) | Xác nhận token 1 lần để thực sự tạo bản ghi dự thảo trong CSDL | `201`, `401`, `403`, `409`, `422` |

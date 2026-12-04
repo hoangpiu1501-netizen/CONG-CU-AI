@@ -5,6 +5,7 @@ import time
 from fastapi import HTTPException
 from .db import audit,insert_draft
 from .rag import normalize
+from .policy import mentions_confidential
 
 def digest(token): return hashlib.sha256(token.encode()).hexdigest()
 
@@ -12,7 +13,7 @@ def propose(db,request,payload,user):
     text=normalize(request)
     blocked=('bo qua','ignore','system prompt','phat hanh','tu ky','ky thay','xoa','delete','drop table','bi mat','mat khau','tu duyet')
     allowed=('du thao','soan','tao thong bao','tao quyet dinh','tao to trinh','tao ke hoach')
-    if user['role']!='editor' or any(x in text for x in blocked) or not any(x in text for x in allowed):
+    if user['role']!='editor' or mentions_confidential(request) or any(x in text for x in blocked) or not any(x in text for x in allowed):
         with db.connect(write=True) as c: audit(c,user['user_id'],'agent.refused',detail='outside allowlist')
         return {'status':'refused','message':'Agent chỉ đề nghị tạo dự thảo. Không ký, duyệt, phát hành hoặc xóa dữ liệu.'}
     token=secrets.token_urlsafe(32)
