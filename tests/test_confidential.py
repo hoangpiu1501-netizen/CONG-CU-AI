@@ -60,3 +60,29 @@ def test_agent_refuses_confidential_request(client, payload):
                                                        'draft': payload})
     assert response.status_code == 200
     assert response.json()['status'] == 'refused' and 'token' not in response.json()
+
+
+@pytest.mark.parametrize('mark', ['Độ mật: Tối mật', 'ĐỘ MẬT: MẬT', 'Mức độ mật - Tuyệt mật'])
+def test_classification_label_line_rejected(client, payload, mark):
+    login(client)
+    assert upload(client, stamped(payload, 'body', mark)).status_code == 422
+    assert client.post('/api/documents', json={**payload, 'body': mark + '\nNội dung kế hoạch.'}).status_code == 422
+    assert client.get('/api/documents').json() == []
+
+
+@pytest.mark.parametrize(('field', 'value'), [('category', 'TỐI MẬT'), ('keywords', 'nhân sự; Mật')])
+def test_classification_in_document_properties_rejected(client, payload, field, value):
+    login(client)
+    document = Document(BytesIO(build_docx(payload)))
+    setattr(document.core_properties, field, value)
+    stream = BytesIO()
+    document.save(stream)
+    assert upload(client, stream.getvalue()).status_code == 422
+    assert any(row['action'] == 'docx.refused' for row in client.get('/api/audit').json())
+
+
+def test_label_without_classified_level_is_allowed(client, payload):
+    login(client)
+    for line in ['Độ mật: Không', 'Mức độ mật của tài liệu do người có thẩm quyền xác định.']:
+        assert upload(client, stamped(payload, 'body', line)).status_code == 200
+        assert client.post('/api/documents', json={**payload, 'body': line}).status_code == 201
