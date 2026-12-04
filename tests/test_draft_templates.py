@@ -31,6 +31,15 @@ def test_decision_respects_existing_articles(payload):
     assert len([line for line in paragraphs if line.startswith('Điều 1.')]) == 1
 
 
+def test_decision_keeps_legal_grounds_above_the_decision_line(payload):
+    grounds = ['Căn cứ Quy chế tổ chức và hoạt động của Trường;', 'Theo đề nghị của Chánh Văn phòng.']
+    body = '\n'.join([*grounds, 'Thành lập tổ công tác.'])
+    paragraphs = [p.text for p in Document(BytesIO(build_docx({**payload, 'kind': 'decision', 'body': body}))).paragraphs]
+    decide = paragraphs.index('QUYẾT ĐỊNH:')
+    assert all(paragraphs.index(line) < decide for line in grounds)
+    assert paragraphs[decide + 1] == 'Điều 1. Thành lập tổ công tác.'
+
+
 def test_missing_section_properties_are_reported_without_server_error(payload):
     document = Document(BytesIO(build_docx(payload)))
     section = document.sections[0]._sectPr
