@@ -31,6 +31,12 @@ def all_paragraph_texts(d):
     for root in roots:
         for para in root.iter(qn('w:p')): yield ''.join(t.text or '' for t in para.iter(qn('w:t')))
 
+def property_texts(d):
+    """File properties where a classification may be recorded; keywords split on ; and ,."""
+    p=d.core_properties
+    yield from (p.title or '',p.subject or '',p.category or '',p.content_status or '')
+    yield from re.split(r'[;,]',p.keywords or '')
+
 def outline(kind,body):
     """Return [(text, role)] for the body. Adds structure only; the author's lines are kept verbatim.
 
@@ -123,7 +129,7 @@ def inspect_docx(raw):
         d=Document(BytesIO(raw))
     except Exception as exc:
         raise ValueError('DOCX không hợp lệ hoặc vượt giới hạn an toàn') from exc
-    if confidential_mark(all_paragraph_texts(d)): raise ConfidentialDocument(MESSAGE)
+    if confidential_mark(all_paragraph_texts(d)) or confidential_mark(property_texts(d)): raise ConfidentialDocument(MESSAGE)
     issues=[]
     def add(code,location,message,reference):
         issues.append(dict(code=code,location=location,message=message,reference=reference,source_url=SOURCE,severity='error'))

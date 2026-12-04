@@ -37,7 +37,7 @@
 |---|---|---|
 | **NF1** | An toàn & Phân quyền | Xác thực qua cookie `session` (`HttpOnly`, `SameSite=Strict`, băm SHA-256 trong CSDL, TTL 8 giờ); CORS chỉ mở cho danh sách `ALLOWED_ORIGINS` (cấm `"*"`); kiểm tra `Origin` và `Sec-Fetch-Site` chống CSRF |
 | **NF2** | Toàn vẹn dữ liệu & Đồng thời | SQLite chế độ `WAL`, `PRAGMA foreign_keys=ON`, giao dịch `BEGIN IMMEDIATE` cho mọi thao tác ghi; trigger `audit_no_update` / `audit_no_delete` bảo vệ nhật ký bất biến |
-| **NF3** | An toàn tệp tải lên & Riêng tư | Giới hạn `.docx` ≤ 5 MiB (HTTP 413), giải nén ZIP ≤ 25 MiB và ≤ 2.000 mục, từ chối tệp chứa macro `vbaProject` (HTTP 422); xử lý `.docx` hoàn toàn trong bộ nhớ RAM, không lưu tệp tải lên xuống ổ đĩa Không nhận văn bản mật: dòng dấu độ mật đứng riêng trong DOCX/dự thảo → `422` (`app/policy.py`, `tests/test_confidential.py`). |
+| **NF3** | An toàn tệp tải lên & Riêng tư | Giới hạn `.docx` ≤ 5 MiB (HTTP 413), giải nén ZIP ≤ 25 MiB và ≤ 2.000 mục, từ chối tệp chứa macro `vbaProject` (HTTP 422); xử lý `.docx` hoàn toàn trong bộ nhớ RAM, không lưu tệp tải lên xuống ổ đĩa Không nhận văn bản mật: dòng dấu độ mật đứng riêng hoặc dòng nhãn `Độ mật: …` trong DOCX/dự thảo, độ mật trong thuộc tính tệp DOCX → `422` (`app/policy.py`, `tests/test_confidential.py`). |
 | **NF4** | Khả dụng & Hạ cấp an toàn | Khi Ollama không chạy hoặc timeout (giới hạn 60s, connect 2s), hệ thống tự động chuyển sang chế độ mẫu (`mode=template`), giữ nguyên toàn bộ chức năng kiểm tra DOCX, RAG, duyệt và cấp số |
 
 ## 5. Phạm vi và Ngoài phạm vi
