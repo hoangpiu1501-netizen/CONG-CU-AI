@@ -5,7 +5,7 @@
 
 </div>
 
-<div align="right">Hà Nội, ngày …… tháng …… năm 2026</div>
+<div align="right">Hà Nội, ngày 28 tháng 11 năm 2026</div>
 
 <div align="center">
 
@@ -25,7 +25,7 @@ Chúng em xin cam kết với những nội dung như sau:
 
 Các thành viên ký cam kết này trước ngày nộp Hồ sơ khởi động.
 
-- Giờ họp cố định: …… – …… tối thứ …… hằng tuần *(nhóm điền lịch đã chốt)*.
+- Giờ họp cố định: 20:00 – 21:00 tối thứ Ba và thứ Sáu hằng tuần.
 - Kênh liên lạc chính: nhóm Zalo của nhóm; việc kỹ thuật trao đổi trên GitHub Issues/PR.
 - Thời gian phản hồi tối đa: 12 giờ.
 
@@ -63,8 +63,7 @@ Nếu có những vấn đề gì còn sai sót, trưởng nhóm sẽ là ngư�
 
 | Họ và tên | MSSV | Chữ ký | Ngày |
 |---|---|---|---|
-| Nguyễn Minh Đức | …… | | …… |
-| Nguyễn Hữu Huy Hoàng | …… | | …… |
-| Cao Vũ Khương Duy | …… | | …… |
+| Nguyễn Minh Đức | …… | | 28/11/2026 |
+| Nguyễn Hữu Huy Hoàng | …… | | 28/11/2026 |
+| Cao Vũ Khương Duy | …… | | 28/11/2026 |
 
-*Mỗi thành viên tự ký và ghi ngày; không ký thay.*
