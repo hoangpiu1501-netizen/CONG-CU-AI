@@ -1,16 +1,28 @@
 """Local browser QA; optional real-time screen recording with burnt-in captions.
 
-Developer dependency: pip install playwright; use installed Chrome.
-For recording: PLAYWRIGHT_BROWSERS_PATH=runtime/pw; playwright install ffmpeg.
+Developer dependency: pip install -r requirements-dev.txt; uses the installed Chrome.
+Run from the repo root as a module, with the app serving on 127.0.0.1:8000:
+  python -m scripts.browser_demo            screenshots in evidence/ and evidence/browser_check.json
+  python -m scripts.browser_demo --record   media/demo-ck11.webm + .srt (needs PLAYWRIGHT_BROWSERS_PATH=runtime/pw;
+                                            playwright install ffmpeg)
 """
 import argparse
 import json
 import os
 import time
+from io import BytesIO
 from pathlib import Path
+from docx import Document
 from playwright.sync_api import sync_playwright
+from app.docx_tools import build_docx
 
 ROOT=Path(__file__).resolve().parents[1]
+DEMO_DRAFT=dict(kind='notice',title='Kế hoạch nhân sự (mô phỏng)',agency='TRƯỜNG ĐẠI HỌC MÔ PHỎNG',location='Hà Nội',
+                date='2026-11-27',recipient='Các đơn vị',body='Nội dung mô phỏng.',signer='HIỆU TRƯỞNG')
+def stamped_docx():
+    """A synthetic DOCX carrying a classification stamp, to show that the system refuses it."""
+    d=Document(BytesIO(build_docx(DEMO_DRAFT)));d.paragraphs[0].insert_paragraph_before('TỐI MẬT')
+    out=BytesIO();d.save(out);return out.getvalue()
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--record',action='store_true');args=ap.parse_args()
     out=ROOT/'media';out.mkdir(exist_ok=True)
@@ -26,7 +38,7 @@ def main():
         def cue(text):
             cues.append((time.monotonic()-started,text))
             if args.record:
-                p.evaluate('''text=>{let e=document.getElementById('demo-caption');if(!e){e=document.createElement('div');e.id='demo-caption';document.body.append(e)}e.textContent=text;Object.assign(e.style,{position:'fixed',bottom:'12px',left:'12%',right:'4%',padding:'13px 22px',background:'#102b24f5',color:'#fff',font:'18px Segoe UI',textAlign:'center',zIndex:9999,borderRadius:'8px',pointerEvents:'none',border:'1px solid #9bb39a'})}''',text)
+                p.evaluate('''text=>{let e=document.getElementById('demo-caption');if(!e){e=document.createElement('div');e.id='demo-caption';document.body.append(e);const s=document.createElement('style');s.textContent='#toast{bottom:96px!important}';document.head.append(s)}e.textContent=text;Object.assign(e.style,{position:'fixed',bottom:'12px',left:'12%',right:'4%',padding:'13px 22px',background:'#102b24f5',color:'#fff',font:'18px Segoe UI',textAlign:'center',zIndex:9999,borderRadius:'8px',pointerEvents:'none',border:'1px solid #9bb39a'})}''',text)
                 p.wait_for_timeout(14000)
         def nav(name):
             keys={'Tổng quan':'home','Soạn dự thảo':'draft','Kiểm tra thể thức':'check','Tra cứu căn cứ':'rag','Trình duyệt':'workflow','Sổ văn bản':'registry','Nhật ký & nhắc việc':'audit'}
@@ -49,6 +61,9 @@ def main():
         p.locator('.issue').first.wait_for();assert 'MARGIN_LEFT' in p.locator('#check-result').inner_text()
         p.screenshot(path=str(evidence/'ui-check.png'),full_page=True)
         cue('Bước 2: kiểm tra DOCX. Mẫu này sai lề trái; ứng dụng nêu vị trí section và mục viện dẫn Nghị định 30.')
+        p.locator('#file').set_input_files(files=[{'name':'ke-hoach-nhan-su.docx','mimeType':'application/vnd.openxmlformats-officedocument.wordprocessingml.document','buffer':stamped_docx()}])
+        p.locator('#check-btn').click();p.locator('#toast.error').wait_for();assert 'không nhận văn bản mật' in p.locator('#toast').inner_text()
+        cue('Tệp có dấu độ mật bị từ chối trước khi kiểm tra: không lưu tệp, nhật ký ghi lần từ chối. Không đưa văn bản mật vào hệ thống.')
         nav('Tra cứu căn cứ');p.locator('#question').fill('Lề trái văn bản bao nhiêu mm?');p.locator('#rag-form button').click()
         p.locator('.source').wait_for();assert '30–35' in p.locator('.answer').inner_text()
         p.screenshot(path=str(evidence/'ui-rag.png'),full_page=True)
@@ -66,8 +81,15 @@ def main():
         cue('Lãnh đạo chấp thuận dự thảo. Ứng dụng không ký, đóng dấu hoặc phát hành; DOCX vẫn là dự thảo.')
         p.locator('#role').select_option('clerk');p.wait_for_timeout(700);nav('Sổ văn bản');p.locator('#reg-doc').select_option(doc_id)
         p.locator('#register').click();p.wait_for_timeout(700)
-        p.screenshot(path=str(evidence/'ui-registry.png'),full_page=True)
         cue('Bước 5: văn thư cấp số văn bản đi sau chấp thuận. Giao dịch và UNIQUE chống trùng, kể cả yêu cầu đồng thời.')
+        p.locator('#incoming-form').wait_for()
+        for key,value in [('sender','Sở Nội vụ (mô phỏng)'),('original_number','125/SNV-VP'),('issued_on','2026-11-20'),
+                          ('received_on','2026-11-23'),('subject','V/v hướng dẫn công tác văn thư năm 2027')]:
+            p.locator('#in-'+key).fill(value)
+        p.locator('#register-incoming').click();p.get_by_text('125/SNV-VP · Sở Nội vụ').wait_for()
+        p.screenshot(path=str(evidence/'ui-registry.png'),full_page=True)
+        p.get_by_text('125/SNV-VP · Sở Nội vụ').scroll_into_view_if_needed()
+        cue('Văn bản đến từ cơ quan khác: ghi cơ quan gửi, số và ký hiệu gốc, ngày đến; cấp số đến tự động, gửi lại không cấp số mới.')
         nav('Nhật ký & nhắc việc');p.locator('#run-reminder').click();p.wait_for_timeout(400);p.locator('#run-reminder').click();p.wait_for_timeout(400)
         cue('M9: tác vụ nhắc việc chạy lại an toàn, ngoại lệ vào hàng đợi. Audit ghi lại người và hành động.')
         nav('Tổng quan')

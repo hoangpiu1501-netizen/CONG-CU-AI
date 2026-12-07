@@ -1,55 +1,63 @@
 1
-00:00:01,101 --> 00:00:15,364
+00:00:04,625 --> 00:00:19,000
 CK11 · Văn Thư AI. Trợ lý soạn thảo và kiểm tra thể thức; mọi dữ liệu trong demo đều mô phỏng.
 
 2
-00:00:15,364 --> 00:00:29,397
+00:00:19,000 --> 00:00:33,030
 Bước 1: chọn một trong bốn mẫu và nhập cơ quan, ngày, nơi nhận cùng nội dung cần soạn.
 
 3
-00:00:29,397 --> 00:00:43,453
+00:00:33,030 --> 00:00:47,125
 Khi chưa có Ollama, hệ thống dùng mẫu và giữ nguyên nội dung đầu vào. Không giả kết quả LLM.
 
 4
-00:00:43,453 --> 00:00:57,539
+00:00:47,125 --> 00:01:01,202
 Agent chỉ lập đề nghị. Người dùng xem toàn bộ nội dung trước khi xác nhận; token có hạn năm phút.
 
 5
-00:00:57,539 --> 00:01:11,800
+00:01:01,202 --> 00:01:15,891
 Sau xác nhận mới tạo dự thảo. Người soạn có thể mở, sửa và tải tệp DOCX gắn nhãn AI hỗ trợ.
 
 6
-00:01:11,800 --> 00:01:25,937
+00:01:15,891 --> 00:01:30,186
 Bước 2: kiểm tra DOCX. Mẫu này sai lề trái; ứng dụng nêu vị trí section và mục viện dẫn Nghị định 30.
 
 7
-00:01:25,937 --> 00:01:40,007
-Bước 3: tra cứu có nguồn. Câu trả lời được trích xuất từ kho đã biên soạn, kèm liên kết tài liệu gốc.
+00:01:30,186 --> 00:01:44,405
+Tệp có dấu độ mật bị từ chối trước khi kiểm tra: không lưu tệp, nhật ký ghi lần từ chối. Không đưa văn bản mật vào hệ thống.
 
 8
-00:01:40,007 --> 00:01:54,143
-Tài liệu nội bộ cũ có cảnh báo hết hiệu lực. Câu không đủ căn cứ được từ chối, không tự suy đoán.
+00:01:44,405 --> 00:01:58,516
+Bước 3: tra cứu có nguồn. Câu trả lời được trích xuất từ kho đã biên soạn, kèm liên kết tài liệu gốc.
 
 9
-00:01:54,143 --> 00:02:08,950
-Bước 4: người soạn trình kiểm soát. Các bước và quyền được kiểm tra phía máy chủ, không chỉ ở giao diện.
+00:01:58,516 --> 00:02:12,733
+Tài liệu nội bộ cũ có cảnh báo hết hiệu lực. Câu không đủ căn cứ được từ chối, không tự suy đoán.
 
 10
-00:02:08,950 --> 00:02:23,775
-Người kiểm soát đọc nội dung và duyệt. Có thể trả lại kèm lý do; không được bỏ qua thứ tự.
+00:02:12,733 --> 00:02:27,577
+Bước 4: người soạn trình kiểm soát. Các bước và quyền được kiểm tra phía máy chủ, không chỉ ở giao diện.
 
 11
-00:02:23,775 --> 00:02:39,305
-Lãnh đạo chấp thuận dự thảo. Ứng dụng không ký, đóng dấu hoặc phát hành; DOCX vẫn là dự thảo.
+00:02:27,577 --> 00:02:42,422
+Người kiểm soát đọc nội dung và duyệt. Có thể trả lại kèm lý do; không được bỏ qua thứ tự.
 
 12
-00:02:39,305 --> 00:02:54,250
-Bước 5: văn thư cấp số văn bản đi sau chấp thuận. Giao dịch và UNIQUE chống trùng, kể cả yêu cầu đồng thời.
+00:02:42,422 --> 00:02:57,983
+Lãnh đạo chấp thuận dự thảo. Ứng dụng không ký, đóng dấu hoặc phát hành; DOCX vẫn là dự thảo.
 
 13
-00:02:54,250 --> 00:03:08,266
-M9: tác vụ nhắc việc chạy lại an toàn, ngoại lệ vào hàng đợi. Audit ghi lại người và hành động.
+00:02:57,983 --> 00:03:12,422
+Bước 5: văn thư cấp số văn bản đi sau chấp thuận. Giao dịch và UNIQUE chống trùng, kể cả yêu cầu đồng thời.
 
 14
-00:03:08,266 --> 00:03:25,291
+00:03:12,422 --> 00:03:27,436
+Văn bản đến từ cơ quan khác: ghi cơ quan gửi, số và ký hiệu gốc, ngày đến; cấp số đến tự động, gửi lại không cấp số mới.
+
+15
+00:03:27,436 --> 00:03:41,469
+M9: tác vụ nhắc việc chạy lại an toàn, ngoại lệ vào hàng đợi. Audit ghi lại người và hành động.
+
+16
+00:03:41,469 --> 00:03:58,483
 Bằng chứng: 40 DOCX, 30 câu hỏi vàng, 50 yêu cầu cấp số đồng thời. Kết quả mô phỏng không thay kiểm định thực tế.
