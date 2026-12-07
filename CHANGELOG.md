@@ -1,6 +1,6 @@
 # Changelog
 
-## Chưa phát hành — 04/12/2026
+## Chưa phát hành — 04–07/12/2026
 
 - Dự thảo theo khung từng loại: Quyết định (căn cứ → `QUYẾT ĐỊNH:` → `Điều 1.`…), Tờ trình (`Nội dung đề nghị`), Kế hoạch (`Nội dung thực hiện`); giữ nguyên câu chữ người soạn; xem trước trên giao diện khớp tệp DOCX.
 - Kiểm tra thể thức: section thiếu khổ giấy hoặc lề được báo `PAGE_SIZE`/`MARGIN_*` thay vì lỗi 500.
@@ -8,7 +8,12 @@
 - Chặn văn bản mật: tệp DOCX có dòng dấu độ mật (thân, bảng, đầu/chân trang, textbox) bị từ chối `422`, không lưu tệp, ghi nhật ký `docx.refused`; dự thảo và yêu cầu agent có dấu độ mật cũng bị từ chối.
 - Sổ văn bản đến từ cơ quan khác: `POST /api/registry/incoming` ghi cơ quan gửi, số/ký hiệu gốc, ngày văn bản, ngày đến, trích yếu; dùng chung bộ đếm số đến; gửi lại trả số cũ. Đánh giá thêm 50 yêu cầu đồng thời: `0` trùng.
 - Giao diện: hiện lý do kiểm tra dữ liệu thay vì thông báo chung; font tiêu đề hiển thị đúng chữ có dấu.
-- 69 test (`evidence/pytest.txt`).
+- Văn bản mật: nhận thêm dòng nhãn `Độ mật: …` và độ mật ghi trong thuộc tính tệp DOCX.
+- Giao diện: dữ liệu về muộn của màn hình đã rời không còn ghi đè màn hình hiện tại hay báo lỗi; ô ngày của sổ đến lấy ngày theo giờ máy (trước đây theo UTC), ngày đến hiện dạng dd/mm/yyyy.
+- `evidence/concurrency.json` ghi số theo thứ tự cố định: chạy lại `scripts.evaluate` cho tệp giống hệt.
+- `requirements-dev.txt` (Playwright) cho 3 test giao diện chạy Chrome; CI không cài thì tự bỏ qua.
+- Quay lại video demo: thêm cảnh từ chối tệp có dấu độ mật và ghi sổ văn bản đến từ cơ quan khác.
+- 78 test (`evidence/pytest.txt`).
 
 ## v1.0 — 27/11/2026, bản phần mềm cục bộ
 

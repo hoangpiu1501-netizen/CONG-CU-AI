@@ -38,3 +38,21 @@ Mỗi commit được lấy ra một worktree riêng (`git worktree add --detach
 | `fa48340` (mã) | `tests/test_incoming.py` | `5 passed` |
 
 Không sửa kỳ vọng của test có sẵn. Toàn bộ bộ test sau đợt này: `69 passed` (`evidence/pytest.txt`).
+
+## Đợt 04–07/12/2026 — nhãn độ mật, dữ liệu về muộn, ngày theo giờ địa phương
+
+Mỗi thay đổi có commit test (đỏ) trước commit mã. Hai commit không có test riêng vì không đổi hành vi của ứng dụng: `adc2574` ghi `evidence/concurrency.json` theo thứ tự cố định (kiểm bằng 3 lần chạy `python -m scripts.evaluate`, `git diff evidence/` rỗng cả 3 lần) và `ca72af8` quay lại video demo.
+
+Chạy lại trong worktree riêng như trên, `LLM_MODE=offline`:
+
+| Commit | Tệp test | Kết quả |
+|---|---|---|
+| `c93b684` (test) | `tests/test_confidential.py` | `5 failed, 7 passed`; mọi lỗi là `assert 200 == 422` |
+| `d4b2757` (mã) | `tests/test_confidential.py` | `12 passed` |
+| `71d2ce4` (test) | `tests/test_ui_navigation.py` | `1 failed`: `#draft-form` bị Nhật ký về muộn ghi đè |
+| `3f104b6` (test) | `tests/test_ui_navigation.py` | `2 failed`; lỗi mới: `Cannot set properties of null (setting 'innerHTML')` |
+| `e57f49e` (mã) | `tests/test_ui_navigation.py` | `2 passed` |
+| `4b091ca` (test) | `tests/test_ui_navigation.py` | `1 failed, 2 passed`: `assert '2026-12-04' == '2026-12-05'` |
+| `7e803f6` (mã) | `tests/test_ui_navigation.py` | `3 passed` |
+
+Ba test giao diện cần `requirements-dev.txt` và Chrome. Khi ẩn Playwright như CI: `75 passed, 1 skipped`. Toàn bộ bộ test sau đợt này: `78 passed` (`evidence/pytest.txt`). Không sửa kỳ vọng của test có sẵn. Lần đầu viết `test_late_view_does_not_overwrite_current_view`, lỗi đầu tiên nằm ở chính test (truyền `list.append` làm route handler, gọi `continue_()` sau `unroute`); đã sửa test trước khi commit, kỳ vọng không đổi.
