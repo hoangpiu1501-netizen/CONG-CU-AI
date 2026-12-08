@@ -24,8 +24,8 @@ const s=pres.slides.add();s.background.fill=C.green;rect(s,72,74,75,8,C.gold);
 text(s,'VĂN THƯ AI',70,121,1130,100,76,'#FFFFFF',true);
 text(s,'Trợ lý soạn thảo và kiểm tra\nthể thức văn bản hành chính',74,244,1090,160,43,'#D8E5DA');
 text(s,'CK11 · CSE3051 — Các công cụ trong AI',75,438,1080,50,25,C.gold);
-text(s,'Nguyễn Minh Đức · Nguyễn Hữu Huy Hoàng\nCao Vũ Khương Duy',75,537,1090,85,26,'#FFFFFF');
-note(s,'Bản phần mềm tạo ngày 27/11/2026. MSSV, số nhóm và vai trò chính thức chờ nhóm xác nhận. AI-assisted. Nguồn yêu cầu: đề thi CSE3051 trang15–16, CK11. Mở đầu khoảng40 giây.');
+text(s,'Nguyễn Minh Đức (23110158) · Nguyễn Hữu Huy Hoàng (23110339)\nCao Vũ Khương Duy (23110163)',75,537,1090,85,26,'#FFFFFF');
+note(s,'Bản phần mềm tạo ngày 27/11/2026. Nhóm: Nguyễn Minh Đức 23110158, Nguyễn Hữu Huy Hoàng 23110339, Cao Vũ Khương Duy 23110163; vai trò theo cam kết nhóm ký 28/11/2026. AI-assisted. Nguồn yêu cầu: đề thi CSE3051 trang15–16, CK11. Mở đầu khoảng40 giây.');
 }
 // 2
 {
@@ -97,7 +97,7 @@ const s=base('Bản nền đã có. Nhóm cần làm chủ sản phẩm.','Demo 
 text(s,'Chạy cục bộ trong 3 lệnh',73,231,1100,65,40,C.green,true);
 text(s,'Tạo venv → cài requirements-lock.txt → chạy run.py',77,316,1100,65,28);
 rect(s,74,410,1120,2,C.line);
-text(s,'Hoàn tất thật: GitHub private, CI/PR và lời mời giảng viên;\nMSSV/số nhóm, xác nhận phân vai, biên bản/nhật ký đóng góp.\nMọi thành viên giải thích và sửa được phần mình nhận.',77,444,1100,145,28);
+text(s,'Hoàn tất thật: GitHub private, CI/PR và lời mời giảng viên;\nBiên bản họp 02–04, nhật ký đóng góp tuần, đánh giá chéo.\nMọi thành viên giải thích và sửa được phần mình nhận.',77,444,1100,145,28);
 text(s,'Không giả lịch sử đóng góp. Không dùng số mô phỏng như kết quả thực tế.',77,607,1100,43,21,C.muted);
 note(s,'Nguồn: README.md; docs/github_va_nop_bai.md; docs/khai_bao_ai.md. Đề xuất phân công có trong cam_ket_nhom nhưng chưa có xác nhận. Kết thúc35 giây, chuyển demo nếu chưa trình diễn.');
 }
