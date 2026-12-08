@@ -63,7 +63,7 @@ Nếu có những vấn đề gì còn sai sót, trưởng nhóm sẽ là ngư�
 
 | Họ và tên | MSSV | Chữ ký | Ngày |
 |---|---|---|---|
-| Nguyễn Minh Đức | …… | | 28/11/2026 |
-| Nguyễn Hữu Huy Hoàng | …… | | 28/11/2026 |
-| Cao Vũ Khương Duy | …… | | 28/11/2026 |
+| Nguyễn Minh Đức | 23110158 | Đức | 28/11/2026 |
+| Nguyễn Hữu Huy Hoàng | 23110339 | Hoàng | 28/11/2026 |
+| Cao Vũ Khương Duy | 23110163 | Duy | 28/11/2026 |
 

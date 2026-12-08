@@ -13,7 +13,7 @@
 | Hình thức | Trực tuyến (Google Meet) |
 | Chủ trì | Nguyễn Minh Đức (Trưởng nhóm) |
 | Thư ký | Nguyễn Hữu Huy Hoàng |
-| Thành viên | Nguyễn Minh Đức - ……<br>Nguyễn Hữu Huy Hoàng - ……<br>Cao Vũ Khương Duy - …… |
+| Thành viên | Nguyễn Minh Đức - 23110158<br>Nguyễn Hữu Huy Hoàng - 23110339<br>Cao Vũ Khương Duy - 23110163 |
 
 - Thành phần có mặt: Tham gia đầy đủ (3/3 thành viên)
 - Vắng: 0

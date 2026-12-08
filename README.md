@@ -6,9 +6,9 @@
 
 | Họ tên | Mã SV | Vai trò | Phụ trách chính |
 |---|---|---|---|
-| Nguyễn Minh Đức | *(Chờ nhóm điền MSSV)* | Trưởng nhóm (PM) & QA / Quản trị rủi ro | Điều phối kế hoạch, `spec.md`, kiểm thử độc lập, `ho_so_quan_tri.md`, `roi.md`, bảo vệ |
-| Nguyễn Hữu Huy Hoàng | *(Chờ nhóm điền MSSV)* | Kỹ sư Backend & AI / Dữ liệu | FastAPI, SQLite WAL, kiểm tra OOXML DOCX, Ollama M1, RAG M7, Agent M8, Tự động hóa M9, dữ liệu & đánh giá |
-| Cao Vũ Khương Duy | *(Chờ nhóm điền MSSV)* | Kỹ sư Giao diện & Truyền thông | Giao diện `web/`, kiểm thử trình duyệt E2E, `huong_dan_su_dung.md`, video demo dự phòng, slide bảo vệ |
+| Nguyễn Minh Đức | 23110158 | Trưởng nhóm (PM) & QA / Quản trị rủi ro | Điều phối kế hoạch, `spec.md`, kiểm thử độc lập, `ho_so_quan_tri.md`, `roi.md`, bảo vệ |
+| Nguyễn Hữu Huy Hoàng | 23110339 | Kỹ sư Backend & AI / Dữ liệu | FastAPI, SQLite WAL, kiểm tra OOXML DOCX, Ollama M1, RAG M7, Agent M8, Tự động hóa M9, dữ liệu & đánh giá |
+| Cao Vũ Khương Duy | 23110163 | Kỹ sư Giao diện & Truyền thông | Giao diện `web/`, kiểm thử trình duyệt E2E, `huong_dan_su_dung.md`, video demo dự phòng, slide bảo vệ |
 
 ## Chạy trên máy sạch trong 3 lệnh (≤ 5 lệnh sau khi giải nén)
 
