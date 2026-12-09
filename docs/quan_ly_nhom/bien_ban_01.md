@@ -37,6 +37,7 @@
 ### III. Kết thúc cuộc họp
 
 - Cuộc họp kết thúc lúc 21:00 cùng ngày. Biên bản được lập nhằm ghi nhận các nội dung đã trao đổi và thống nhất của cả nhóm trong cuộc họp.
+- Vướng mắc cần giảng viên hỗ trợ/giải đáp thắc mắc: *(nhóm ghi đúng câu hỏi đã nêu trong cuộc họp; nếu không có, ghi "Không")*
 
 <br>
 
