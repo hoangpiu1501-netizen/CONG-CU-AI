@@ -9,7 +9,7 @@ Tài liệu hướng dẫn từng chức năng theo đúng cấu trúc: **Mục 
 - **Mục đích:** Truy cập không gian làm việc theo 4 vai trò nghiệp vụ (`Người soạn`, `Người kiểm soát`, `Lãnh đạo`, `Văn thư`) và theo dõi số liệu tổng quan của đơn vị.
 - **Các bước thao tác:**
   1. Khởi động ứng dụng theo 3 lệnh trong `README.md` và mở trình duyệt tại `http://127.0.0.1:8000`.
-  2. Chọn vai trò làm việc và bấm **Vào bản demo →**.
+  2. Chọn vai trò làm việc và bấm **Vào bản demo**.
   3. Tại màn hình **Tổng quan**, xem 4 thẻ số liệu (`Tổng văn bản`, `Đang chờ duyệt`, `Lượt kiểm tra`, `Đã đăng ký sổ`), danh sách văn bản gần đây hoặc chọn nhanh 1 trong 4 mẫu văn bản.
   4. Dùng menu chọn vai trò ở góc phải phía trên để chuyển nhanh giữa `Người soạn`, `Người kiểm soát`, `Lãnh đạo`, `Văn thư` khi trình diễn luồng duyệt.
 
@@ -23,9 +23,9 @@ Tài liệu hướng dẫn từng chức năng theo đúng cấu trúc: **Mục 
 - **Các bước thao tác:**
   1. Ở thanh điều hướng bên trái, chọn **Soạn dự thảo** (vai trò `Người soạn`).
   2. Chọn **Loại văn bản**, nhập **Ngày dự kiến**, **Trích yếu**, **Cơ quan ban hành**, **Địa danh**, **Chức vụ người ký**, **Nơi nhận** và **Nội dung cần soạn**. Khung **Bản xem trước** bên phải cập nhật tức thời kèm nhãn `DỰ THẢO DO AI HỖ TRỢ · CHƯA KÝ, CHƯA PHÁT HÀNH`.
-  3. *(Tùy chọn)* Bấm **✦ Gợi ý diễn đạt**: nếu Ollama sẵn sàng, nội dung gợi ý được điền vào ô soạn thảo để bạn rà soát; nếu không có Ollama, hệ thống báo rõ chế độ mẫu và giữ nguyên nội dung của bạn.
-  4. *(Tùy chọn — Điểm sáng tạo)* Bấm **⇄ Đối chiếu văn bản cũ**: hệ thống đối chiếu dự thảo đang soạn với các văn bản đã lưu và quy chế trong kho để cảnh báo nếu có chênh lệch số liệu/thời hạn (ví dụ `72 giờ` so với `48 giờ`) hoặc trùng với quy chế đã hết hiệu lực.
-  5. Để lưu trực tiếp, bấm **Lưu dự thảo →**. Để thử cổng xác nhận Agent (M8), bấm **Agent đề nghị lưu**, kiểm tra toàn bộ JSON dữ liệu trong hộp thoại xác nhận, rồi bấm **Tôi đã kiểm tra · Xác nhận lưu** trong vòng 5 phút.
+  3. *(Tùy chọn)* Bấm **Gợi ý diễn đạt**: nếu Ollama sẵn sàng, nội dung gợi ý được điền vào ô soạn thảo để bạn rà soát; nếu không có Ollama, hệ thống báo rõ chế độ mẫu và giữ nguyên nội dung của bạn.
+  4. *(Tùy chọn — Điểm sáng tạo)* Bấm **Đối chiếu văn bản cũ**: hệ thống đối chiếu dự thảo đang soạn với các văn bản đã lưu và quy chế trong kho để cảnh báo nếu có chênh lệch số liệu/thời hạn (ví dụ `72 giờ` so với `48 giờ`) hoặc trùng với quy chế đã hết hiệu lực.
+  5. Để lưu trực tiếp, bấm **Lưu dự thảo**. Để thử cổng xác nhận Agent (M8), bấm **Agent đề nghị lưu**, kiểm tra toàn bộ JSON dữ liệu trong hộp thoại xác nhận, rồi bấm **Tôi đã kiểm tra · Xác nhận lưu** trong vòng 5 phút.
 
 ---
 
@@ -35,7 +35,7 @@ Tài liệu hướng dẫn từng chức năng theo đúng cấu trúc: **Mục 
 - **Các bước thao tác:**
   1. Chọn mục **Kiểm tra thể thức** ở thanh bên trái.
   2. **Cách 1 (Dùng mẫu có sẵn):** Trong khung *Thử với dữ liệu mẫu (40 DOCX)*, chọn một mẫu (ví dụ `VB001 · Quyết định · Có lỗi cài sẵn`) và bấm **Kiểm tra mẫu** (hoặc **Tải DOCX ↓** để mở xem trên Word).
-  3. **Cách 2 (Tải tệp của bạn):** Chọn tệp `.docx` từ máy tính trong khung tải tệp và bấm **✓ Kiểm tra thể thức**.
+  3. **Cách 2 (Tải tệp của bạn):** Chọn tệp `.docx` từ máy tính trong khung tải tệp và bấm **Kiểm tra thể thức**.
   4. Xem danh sách lỗi phát hiện được: mỗi thẻ lỗi hiển thị vị trí (`Section 1 · MARGIN_LEFT`), mô tả chi tiết (`Lề trái: 18.0 mm; yêu cầu 30–35 mm`) và liên kết mở trực tiếp văn bản Nghị định 30 gốc.
 
 ![Màn hình Kiểm tra thể thức DOCX](../evidence/ui-check.png)
@@ -61,15 +61,15 @@ Tài liệu hướng dẫn từng chức năng theo đúng cấu trúc: **Mục 
 - **Mục đích:** Thực hiện quy trình kiểm soát và phê duyệt văn bản có phân quyền chặt chẽ (`Dự thảo` → `Chờ kiểm soát` → `Chờ lãnh đạo` → `Đã chấp thuận`), cấp số sổ đăng ký không trùng và chạy nhắc việc tự động.
 - **Các bước thao tác:**
   1. Vào mục **Trình duyệt**:
-     - Ở vai trò `Người soạn`: bấm **Mở văn bản ↗** trên dự thảo → bấm **Trình kiểm soát →** (trạng thái chuyển sang `Chờ kiểm soát`).
-     - Chuyển góc phải sang vai trò `Người kiểm soát`: mở văn bản → bấm **Duyệt nội dung →** (hoặc **Trả lại** kèm lý do bắt buộc).
-     - Chuyển góc phải sang vai trò `Lãnh đạo`: mở văn bản → bấm **Chấp thuận dự thảo →** (trạng thái chuyển sang `Đã chấp thuận`). Có thể bấm **Tải DOCX ↓** bất kỳ lúc nào (tệp luôn giữ nhãn dự thảo, không tự phát hành).
+     - Ở vai trò `Người soạn`: bấm **Mở văn bản** trên dự thảo → bấm **Trình kiểm soát** (trạng thái chuyển sang `Chờ kiểm soát`).
+     - Chuyển góc phải sang vai trò `Người kiểm soát`: mở văn bản → bấm **Duyệt nội dung** (hoặc **Trả lại** kèm lý do bắt buộc).
+     - Chuyển góc phải sang vai trò `Lãnh đạo`: mở văn bản → bấm **Chấp thuận dự thảo** (trạng thái chuyển sang `Đã chấp thuận`). Có thể bấm **Tải DOCX ↓** bất kỳ lúc nào (tệp luôn giữ nhãn dự thảo, không tự phát hành).
   2. Chuyển góc phải sang vai trò `Văn thư` → vào mục **Sổ văn bản**:
      - Chọn văn bản đã được chấp thuận, chọn chiều **Văn bản đi (cần chấp thuận)** hoặc **Văn bản đến (ghi nhận)**, rồi bấm **Cấp số & ghi sổ**.
      - **Văn bản đến từ cơ quan khác:** ở khung **Ghi sổ văn bản đến từ cơ quan khác**, nhập **Cơ quan gửi**, **Số, ký hiệu gốc**, **Ngày văn bản**, **Ngày đến**, **Trích yếu** rồi bấm **Cấp số đến & ghi sổ**. Ngày đến không được trước ngày văn bản; trích yếu là dấu độ mật bị từ chối. Ghi lại cùng cơ quan gửi, số/ký hiệu và ngày văn bản trả về số đến đã cấp.
      - Bảng **Văn bản đã đăng ký** hiển thị số đăng ký dạng `001/2026`. Nếu bấm cấp số lặp lại cho cùng văn bản và chiều, hệ thống trả lại đúng số đã cấp, không sinh số trùng.
   3. Vào mục **Nhật ký & nhắc việc**:
-     - Bấm **↻ Chạy nhắc việc** (vai trò `Văn thư`) để quét các văn bản đang chờ duyệt. Bấm lần 2 liên tiếp sẽ báo `Tạo 0 nhắc việc mới` (chạy lại an toàn).
+     - Bấm **Chạy nhắc việc** (vai trò `Văn thư`) để quét các văn bản đang chờ duyệt. Bấm lần 2 liên tiếp sẽ báo `Tạo 0 nhắc việc mới` (chạy lại an toàn).
      - Xem **Biểu đồ phân bố trạng thái** (trục từ 0, ghi rõ `n`), **Hàng đợi nhắc việc** và **Nhật ký hoạt động** (200 mục gần nhất).
 
 ![Màn hình Sổ văn bản đi và đến](../evidence/ui-registry.png)
@@ -82,7 +82,7 @@ Tài liệu hướng dẫn từng chức năng theo đúng cấu trúc: **Mục 
 
 | Mã / Thông báo lỗi trên giao diện | Nguyên nhân | Cách xử lý |
 |---|---|---|
-| `401 — Vui lòng đăng nhập` / `Thông tin đăng nhập không đúng` | Phiên đăng nhập đã hết hạn (quá 8 giờ), đã đăng xuất, hoặc nhập sai mật khẩu khi tắt `DEMO_MODE` | Chọn lại vai trò và bấm **Vào bản demo →** (hoặc đăng nhập lại bằng mật khẩu đúng trong biến môi trường) |
+| `401 — Vui lòng đăng nhập` / `Thông tin đăng nhập không đúng` | Phiên đăng nhập đã hết hạn (quá 8 giờ), đã đăng xuất, hoặc nhập sai mật khẩu khi tắt `DEMO_MODE` | Chọn lại vai trò và bấm **Vào bản demo** (hoặc đăng nhập lại bằng mật khẩu đúng trong biến môi trường) |
 | `403 — Vai trò không có quyền thao tác` / `Vai trò không được thực hiện bước này` | Đang ở vai trò không khớp với thao tác (ví dụ: dùng vai trò `Lãnh đạo` để tạo dự thảo, hoặc dùng `Người soạn` để duyệt/cấp số) | Chuyển đúng vai trò ở menu góc trên bên phải (`Người soạn` → `Người kiểm soát` → `Lãnh đạo` → `Văn thư`) |
 | `403 — Đề nghị không thuộc người xác nhận` | Token xác nhận Agent được tạo bởi người dùng khác với người đang bấm xác nhận | Đăng nhập lại đúng tài khoản `Người soạn` đã tạo đề nghị hoặc tạo đề nghị mới |
 | `409 — Không đúng thứ tự duyệt` / `Văn bản đi chưa được duyệt đầy đủ` | Cố bỏ qua bước `Người kiểm soát` để `Lãnh đạo` duyệt ngay, hoặc cố cấp số văn bản đi khi chưa ở trạng thái `Đã chấp thuận` | Thực hiện tuần tự đủ 3 bước: `Trình kiểm soát` → `Duyệt nội dung` → `Chấp thuận dự thảo` trước khi cấp số văn bản đi |

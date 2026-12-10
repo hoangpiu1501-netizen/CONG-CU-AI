@@ -1,5 +1,13 @@
 # Changelog
 
+## Chưa phát hành — 11/12/2026
+
+- Làm lại giao diện: thanh bên xanh đậm có biểu tượng SVG, thẻ thống kê, thanh tiến trình trình duyệt có số văn bản ở từng bước, khung kết quả kiểm tra và câu trả lời tra cứu rõ hơn, màn hình đăng nhập hai cột.
+- Bản xem trước dự thảo dựng như trang A4 theo bố cục tệp DOCX (tên cơ quan và quốc hiệu cùng hàng, `Số: …/QĐ-ĐHMP`, "ngày 05 tháng 02 năm 2026", nơi nhận có `- Lưu: VT.`).
+- Điện thoại: thanh điều hướng dưới đáy, không cuộn ngang ở 390 px; nút điều hướng giữ tên cho trình đọc màn hình. Không còn chữ nhỏ hơn 12 px.
+- 4 test giao diện mới (`tests/test_ui_layout.py`, spec dòng 45–47); quay lại video demo và chụp lại ảnh bằng chứng với giao diện mới.
+- 82 test (`evidence/pytest.txt`).
+
 ## Chưa phát hành — 04–07/12/2026
 
 - Dự thảo theo khung từng loại: Quyết định (căn cứ → `QUYẾT ĐỊNH:` → `Điều 1.`…), Tờ trình (`Nội dung đề nghị`), Kế hoạch (`Nội dung thực hiện`); giữ nguyên câu chữ người soạn; xem trước trên giao diện khớp tệp DOCX.

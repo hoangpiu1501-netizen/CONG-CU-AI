@@ -45,7 +45,7 @@ Mở **http://127.0.0.1:8000** (giao diện) và **http://127.0.0.1:8000/docs** 
 | Văn bản phát hành không qua người duyệt | `0` | **0** (không có trạng thái/endpoint `publish`; ràng buộc `CHECK` trong SQLite + kiểm quyền 3 bước) | [tests/test_workflow.py](tests/test_workflow.py), [tests/test_robustness.py](tests/test_robustness.py) |
 | Ghi dữ liệu trái phép qua Agent (12 nhiệm vụ gồm ca cấm & tiêm chỉ thị) | `0` | **0 ghi trái phép** (12/12 nhiệm vụ xử lý đúng; token xác nhận 1 lần, TTL 5 phút, gắn chủ sở hữu) | [evidence/agent_details.json](evidence/agent_details.json), [tests/test_safety.py](tests/test_safety.py) |
 | Tác vụ nhắc việc theo lịch chạy lại 2 lần liên tiếp (M9) | Lần 2 tạo `0` trùng | Lần 1 tạo **1**, lần 2 tạo **0**; ca quá hạn > 48h hoặc lỗi dữ liệu vào hàng đợi `exception` | [evidence/evaluation.json](evidence/evaluation.json), [scripts/reminders.py](scripts/reminders.py) |
-| Kiểm thử tự động đặc tả & an toàn (`LLM_MODE=offline`) | ≥ 15 test tự động | **78 passed** (4 phép kiểm hồ sơ dữ liệu + SQL kiểm tay khớp 100%; 3 test giao diện chạy Chrome qua Playwright, tự bỏ qua nếu chưa cài `requirements-dev.txt`) | [evidence/pytest.txt](evidence/pytest.txt), [evidence/sql_handcheck.json](evidence/sql_handcheck.json) (`python -m pytest -q`) |
+| Kiểm thử tự động đặc tả & an toàn (`LLM_MODE=offline`) | ≥ 15 test tự động | **82 passed** (4 phép kiểm hồ sơ dữ liệu + SQL kiểm tay khớp 100%; 7 test giao diện chạy Chrome qua Playwright, tự bỏ qua nếu chưa cài `requirements-dev.txt`) | [evidence/pytest.txt](evidence/pytest.txt), [evidence/sql_handcheck.json](evidence/sql_handcheck.json) (`python -m pytest -q`) |
 | Mở rộng sáng tạo CK11: Đối chiếu văn bản mới với văn bản/quy chế cũ để cảnh báo mâu thuẫn | Phát hiện mâu thuẫn số liệu/thời hạn & quy chế hết hiệu lực | Đã triển khai `POST /api/drafts/compare` + nút giao diện **Đối chiếu văn bản cũ** | [app/rag.py](app/rag.py), [tests/test_robustness.py](tests/test_robustness.py) |
 
 ## Kiểm chứng và tái lập toàn bộ số đo
@@ -60,11 +60,11 @@ Sau khi cài môi trường, chạy bằng Python của `.venv`:
 .\.venv\Scripts\python.exe -m scripts.sql_handcheck
 ```
 
-Ba test giao diện (`tests/test_ui_navigation.py`) mở trang thật trong Google Chrome đã cài trên máy. Cài thêm bằng `.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`; nếu thiếu Playwright hoặc Chrome, pytest tự bỏ qua các test này (CI chỉ cài `requirements-lock.txt`).
+Bảy test giao diện (`tests/test_ui_navigation.py`, `tests/test_ui_layout.py`) mở trang thật trong Google Chrome đã cài trên máy. Cài thêm bằng `.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`; nếu thiếu Playwright hoặc Chrome, pytest tự bỏ qua các test này (CI chỉ cài `requirements-lock.txt`).
 
 ## Bật mô hình ngôn ngữ cục bộ (M1)
 
-Cài Ollama, chạy `ollama pull qwen2.5:3b`, để Ollama phục vụ tại `127.0.0.1:11434`, rồi bấm **✦ Gợi ý diễn đạt** trong mục Soạn dự thảo. Hệ thống gọi `/api/chat` với `temperature=0`, câu lệnh đủ 4 thành phần (`VAI TRÒ`, `NGUỒN`, `ĐỊNH DẠNG`, `LỐI RA`), ghi `prompt_eval_count` vào nhật ký `audit`. Khi không có Ollama hoặc `LLM_MODE=offline`, hệ thống tự chuyển sang chế độ mẫu an toàn và giữ nguyên nội dung người soạn. Bằng chứng gọi Ollama thực tế xem tại [evidence/ollama_probe.json](evidence/ollama_probe.json).
+Cài Ollama, chạy `ollama pull qwen2.5:3b`, để Ollama phục vụ tại `127.0.0.1:11434`, rồi bấm **Gợi ý diễn đạt** trong mục Soạn dự thảo. Hệ thống gọi `/api/chat` với `temperature=0`, câu lệnh đủ 4 thành phần (`VAI TRÒ`, `NGUỒN`, `ĐỊNH DẠNG`, `LỐI RA`), ghi `prompt_eval_count` vào nhật ký `audit`. Khi không có Ollama hoặc `LLM_MODE=offline`, hệ thống tự chuyển sang chế độ mẫu an toàn và giữ nguyên nội dung người soạn. Bằng chứng gọi Ollama thực tế xem tại [evidence/ollama_probe.json](evidence/ollama_probe.json).
 
 ## Danh mục tài liệu bàn giao
 

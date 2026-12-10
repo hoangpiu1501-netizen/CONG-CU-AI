@@ -56,3 +56,18 @@ Chạy lại trong worktree riêng như trên, `LLM_MODE=offline`:
 | `7e803f6` (mã) | `tests/test_ui_navigation.py` | `3 passed` |
 
 Ba test giao diện cần `requirements-dev.txt` và Chrome. Khi ẩn Playwright như CI: `75 passed, 1 skipped`. Toàn bộ bộ test sau đợt này: `78 passed` (`evidence/pytest.txt`). Không sửa kỳ vọng của test có sẵn. Lần đầu viết `test_late_view_does_not_overwrite_current_view`, lỗi đầu tiên nằm ở chính test (truyền `list.append` làm route handler, gọi `continue_()` sau `unroute`); đã sửa test trước khi commit, kỳ vọng không đổi.
+
+## Đợt 11/12/2026 — giao diện mới
+
+Test giao diện viết và commit trước (`d2a8a3f`, spec dòng 45–47), sau đó mới sửa CSS/HTML (`e59013c`) và JavaScript (`d8100f0`). Chạy lại trong worktree riêng, `LLM_MODE=offline`, Chrome qua Playwright:
+
+| Commit | Tệp test | Kết quả |
+|---|---|---|
+| `d2a8a3f` (test) | `tests/test_ui_layout.py` | `4 failed`: chữ `9px` ("TRỢ LÝ VĂN PHÒNG") ở 1440×900 và 390×844; nút điều hướng "Tổng quan" mất tên trên điện thoại; bản xem trước chưa có `[data-part="agency"]` |
+| `e59013c` (CSS/HTML) | `tests/test_ui_layout.py`, `tests/test_ui_navigation.py` | `2 failed, 5 passed`: còn thiếu tên nút điều hướng và bản xem trước có cấu trúc |
+| `d8100f0` (JS) | `tests/test_ui_layout.py`, `tests/test_ui_navigation.py` | `7 passed` |
+
+Commit `379798f` không có test riêng vì chỉ sửa hiển thị, không đổi hành vi: dòng giới thiệu ở màn hình đăng nhập bị tách cột, và hiệu ứng hiện dần chạy lại mỗi lần vẽ lại màn hình (làm ảnh chụp bị mờ). Kiểm bằng ảnh chụp Playwright ở 1440×900, 1280×720, 1024×768, 390×844 và chạy lại các test giao diện.
+
+Khi ẩn Playwright như CI: `75 passed, 2 skipped` (hai tệp test giao diện tự bỏ qua). Toàn bộ bộ test sau đợt này: `82 passed` (`evidence/pytest.txt`). Không sửa kỳ vọng của test có sẵn; 3 test giao diện cũ vẫn chạy với giao diện mới.
+

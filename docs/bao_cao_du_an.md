@@ -60,7 +60,7 @@ Xây dựng hệ thống web chạy cục bộ giúp: (1) kiểm tra thể thứ
 | Câu hỏi ngoài phạm vi bị từ chối | ≥ 90% | 100% (10/10) | `evidence/evaluation.json` |
 | Ghi trái phép qua Agent (12 nhiệm vụ, có ca tiêm chỉ thị) | 0 | 0; 12/12 nhiệm vụ xử lý đúng | `evidence/agent_details.json` |
 | Nhắc việc chạy lại 2 lần (M9) | Lần 2 tạo 0 bản trùng | Lần 1 tạo 1, lần 2 tạo 0 | `evidence/evaluation.json` |
-| Kiểm thử tự động | ≥ 15 test | 78 passed (`LLM_MODE=offline`) | `evidence/pytest.txt` |
+| Kiểm thử tự động | ≥ 15 test | 82 passed (`LLM_MODE=offline`) | `evidence/pytest.txt` |
 
 ## 3. Tổ chức nhóm và phân công
 
@@ -92,7 +92,7 @@ Theo bản cam kết nhóm ký ngày 28/11/2026: họp cố định 20:00–21:0
 
 ### 4.1. Thành phần
 
-- **Giao diện web** (`web/`): HTML/CSS/JS thuần, 7 màn hình, chuyển vai trò để mô phỏng luồng duyệt.
+- **Giao diện web** (`web/`): HTML/CSS/JS thuần, 7 màn hình, biểu tượng SVG tự vẽ, phông hệ thống có đủ chữ tiếng Việt; trên điện thoại chuyển thành thanh điều hướng dưới đáy; chuyển vai trò để mô phỏng luồng duyệt.
 - **Máy chủ API** (`app/main.py`): FastAPI, phiên HttpOnly, kiểm quyền theo vai trò, tài liệu OpenAPI tại `/docs`, CORS chỉ cho phép nguồn cụ thể (không dùng `"*"`).
 - **CSDL** (`app/db.py`): SQLite chế độ WAL; ràng buộc `PK/UNIQUE/CHECK`; trigger chặn sửa/xóa nhật ký `audit`.
 - **Kiểm tra thể thức** (`app/docx_tools.py`): đọc OOXML, 12 mã lỗi, giới hạn tệp 5 MiB, chặn macro và bom giải nén.
@@ -140,7 +140,7 @@ Người dùng tải tệp lên; hệ thống xử lý hoàn toàn trong RAM, kh
 
 ### 5.2. F2 – Soạn dự thảo theo mẫu
 
-Bốn loại văn bản có khung nội dung riêng: Quyết định (Căn cứ → `QUYẾT ĐỊNH:` → `Điều 1.`…), Thông báo, Tờ trình (Nội dung đề nghị), Kế hoạch (Nội dung thực hiện). Xem trước trực tiếp; nút "Gợi ý diễn đạt" gọi LLM cục bộ nhưng không ghi đè nội dung người soạn. Tệp xuất ra luôn mang nhãn "Dự thảo do AI hỗ trợ".
+Bốn loại văn bản có khung nội dung riêng: Quyết định (Căn cứ → `QUYẾT ĐỊNH:` → `Điều 1.`…), Thông báo, Tờ trình (Nội dung đề nghị), Kế hoạch (Nội dung thực hiện). Bản xem trước dựng như trang A4 theo bố cục tệp DOCX: tên cơ quan và quốc hiệu – tiêu ngữ cùng hàng, số và ký hiệu, địa danh – ngày tháng, tên loại, trích yếu, nơi nhận và chức vụ người ký; nút "Gợi ý diễn đạt" gọi LLM cục bộ nhưng không ghi đè nội dung người soạn. Tệp xuất ra luôn mang nhãn "Dự thảo do AI hỗ trợ".
 
 ![Màn hình tổng quan và soạn dự thảo](../evidence/ui-overview.png)
 
@@ -208,7 +208,7 @@ Với giả định minh họa (300 văn bản/tháng, tiết kiệm 8 phút/vă
 ## 9. Quy trình kỹ thuật
 
 - **Đặc tả trước, test trước:** `spec.md` dạng bảng ví dụ có dòng ranh giới, ánh xạ tới từng test; commit `test:` (đỏ) luôn đứng trước commit `feat:`/`fix:` (xanh). Thứ tự được ghi lại trong `evidence/tdd.md`.
-- **Kiểm thử:** 78 test tự động gồm đặc tả chức năng, an toàn (văn bản mật, token, tiêm chỉ thị), đồng thời, đầu vào bất thường và 3 test giao diện trên Chrome.
+- **Kiểm thử:** 82 test tự động gồm đặc tả chức năng, an toàn (văn bản mật, token, tiêm chỉ thị), đồng thời, đầu vào bất thường và 7 test giao diện trên Chrome (dữ liệu về muộn, ngày địa phương, vừa màn hình điện thoại 390 px, chữ không nhỏ hơn 12 px, bản xem trước đúng bố cục DOCX).
 - **CI:** `.github/workflows/test.yml` chạy `pytest` ở mỗi PR với `LLM_MODE=offline`; trên GitHub, nhánh chính bật bảo vệ (PR + CI xanh + 1 người duyệt) theo `docs/github_va_nop_bai.md`.
 - **Quy ước:** `AGENTS.md`; PR một ý, dưới 200 dòng, mô tả 5 mục; dòng `AI-assisted` trong commit/PR; SQL luôn dùng tham số.
 - **Khai báo AI:** `docs/khai_bao_ai.md` ghi rõ công cụ AI đã dùng, phần giữ lại và cách nhóm kiểm lại.

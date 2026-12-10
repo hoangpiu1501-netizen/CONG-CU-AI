@@ -28,11 +28,12 @@
 
 | Bằng chứng | Kết quả | Người chạy |
 |---|---|---|
-| `python -m pytest -q` (LLM_MODE=offline) | 78 passed | Nguyễn Minh Đức |
+| `python -m pytest -q` (LLM_MODE=offline) | 82 passed (thêm 4 test giao diện cho bản giao diện mới) | Nguyễn Minh Đức |
 | `python -m scripts.evaluate` + `python -m scripts.verify_metrics` | Tất cả ngưỡng đạt; chạy lại cho đúng số cũ, `evidence/` không đổi | Nguyễn Hữu Huy Hoàng |
 | `python -m scripts.sql_handcheck` | SQL kiểm tay và 4 phép kiểm hồ sơ dữ liệu đạt | Nguyễn Hữu Huy Hoàng |
-| Mở video `media/demo-ck11.webm` và slide `media/bao_ve_CK11.pptx` | Video ~3,9 phút có phụ đề; slide đúng 10 trang | Cao Vũ Khương Duy |
-| Báo cáo dự án `media/bao_cao_CK11.docx` | 12 trang, đủ thông tin 3 thành viên và số đo có tệp bằng chứng | Nguyễn Minh Đức |
+| Giao diện mới trên máy tính (1440×900, 1024×768) và điện thoại (390×844) | Không cuộn ngang, chữ từ 12 px trở lên, bản xem trước đúng bố cục DOCX | Cao Vũ Khương Duy |
+| Mở video `media/demo-ck11.webm` (quay lại với giao diện mới) và slide `media/bao_ve_CK11.pptx` | Video có phụ đề; slide đúng 10 trang | Cao Vũ Khương Duy |
+| Báo cáo dự án `media/bao_cao_CK11.docx` | 13 trang, đủ thông tin 3 thành viên và số đo có tệp bằng chứng | Nguyễn Minh Đức |
 
 **3. Phân chia công việc cho từng thành viên**
 
