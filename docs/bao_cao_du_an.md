@@ -212,6 +212,7 @@ Với giả định minh họa (300 văn bản/tháng, tiết kiệm 8 phút/vă
 - **CI:** `.github/workflows/test.yml` chạy `pytest` ở mỗi PR với `LLM_MODE=offline`; trên GitHub, nhánh chính bật bảo vệ (PR + CI xanh + 1 người duyệt) theo `docs/github_va_nop_bai.md`.
 - **Quy ước:** `AGENTS.md`; PR một ý, dưới 200 dòng, mô tả 5 mục; dòng `AI-assisted` trong commit/PR; SQL luôn dùng tham số.
 - **Khai báo AI:** `docs/khai_bao_ai.md` ghi rõ công cụ AI đã dùng, phần giữ lại và cách nhóm kiểm lại.
+- **Đưa lên GitHub theo vai trò:** mỗi thành viên đẩy phần mình qua PR theo 17 bước trong `docs/quan_ly_nhom/phan_cong_tep.md` (Đức: bước 1–3, 8, 16, 17; Hoàng: 4–7, 9, 10; Duy: 11–15); lệnh `python -m scripts.chia_viec doi-chieu` xác nhận bản trên GitHub trùng bản đã kiểm thử.
 
 ## 10. Hạn chế và hướng phát triển
 

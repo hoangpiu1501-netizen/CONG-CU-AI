@@ -28,7 +28,7 @@
 
 | Bằng chứng | Kết quả | Người chạy |
 |---|---|---|
-| `python -m pytest -q` (LLM_MODE=offline) trên bản nền commit `664426c` | 51 passed | Nguyễn Minh Đức |
+| `python -m pytest -q` (LLM_MODE=offline) trên bản nền ngày 27/11 | 51 passed | Nguyễn Minh Đức |
 | `python -m scripts.evaluate` | Phát hiện lỗi thể thức 25/25, báo nhầm 0/15; cấp số đồng thời 0 trùng; trích dẫn sai 0/30 | Nguyễn Hữu Huy Hoàng |
 | Chạy `run.py`, thử luồng soạn → trình duyệt → ghi sổ trên trình duyệt | Chạy được đầu–cuối; dự thảo mới chỉ có khung chung, chưa tách theo loại văn bản | Cao Vũ Khương Duy |
 

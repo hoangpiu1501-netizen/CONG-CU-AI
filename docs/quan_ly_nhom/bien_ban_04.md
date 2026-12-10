@@ -39,8 +39,8 @@
 
 | Nội dung | Kết luận | Người phụ trách | Hạn |
 |---|---|---|---|
-| Tạo kho GitHub private, `git push`, mời giảng viên làm cộng tác viên | Giữ nguyên lịch sử commit, không squash | Nguyễn Minh Đức | 12/12/2026 |
-| CI trên GitHub và bảo vệ nhánh `main` | Bật "Require PR + CI xanh + 1 người duyệt" | Nguyễn Hữu Huy Hoàng | 12/12/2026 |
+| Tạo kho GitHub private, mời Hoàng, Duy và giảng viên | Mỗi người đẩy phần mình bằng tài khoản của mình theo 17 bước trong `docs/quan_ly_nhom/phan_cong_tep.md`; không sửa ngày hay tác giả commit; lịch sử gốc đẩy lên nhánh lưu trữ `lich-su-goc` | Nguyễn Minh Đức (tạo kho), cả nhóm (đẩy mã) | 13/12/2026 |
+| CI trên GitHub và bảo vệ nhánh `main` | Bật bảo vệ nhánh sau bước 1 (PR + 1 người duyệt); thêm status check `pytest` sau bước 9 | Nguyễn Minh Đức (cài đặt), Nguyễn Hữu Huy Hoàng (CI xanh) | 13/12/2026 |
 | Kiểm máy sạch theo README | Clone mới, chạy 3 lệnh trong README, mở được `/docs` | Cao Vũ Khương Duy | 12/12/2026 |
 | Gắn thẻ `v1.0` và đóng gói | `python -m scripts.package_release`; kiểm tệp zip không có `.venv`, `runtime/`, `.env` | Nguyễn Minh Đức | 13/12/2026 |
 | Tổng duyệt bảo vệ | Mỗi người trả lời 10 câu hỏi trong `docs/cau_hoi_bao_ve.md`, mở tệp bằng chứng trong 10 giây; mỗi người giải thích một hàm của phần mình phụ trách | Cả nhóm | 14/12/2026 |

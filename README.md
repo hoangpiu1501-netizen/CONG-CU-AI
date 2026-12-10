@@ -76,7 +76,7 @@ Cài Ollama, chạy `ollama pull qwen2.5:3b`, để Ollama phục vụ tại `12
 - [Hướng dẫn triển khai](docs/huong_dan_trien_khai.md) · [Hướng dẫn sử dụng (kèm ảnh màn hình)](docs/huong_dan_su_dung.md)
 - [Khai báo sử dụng AI](docs/khai_bao_ai.md) · [Hồ sơ quản lý nhóm](docs/quan_ly_nhom/cam_ket_nhom.md)
 - [10 câu hỏi bảo vệ dự kiến & bằng chứng](docs/cau_hoi_bao_ve.md) · [Kịch bản video demo](media/kich_ban_demo.md) · [Sổ tài sản](media/so_tai_san.md)
-- [Hướng dẫn hoàn tất GitHub & nộp bài](docs/github_va_nop_bai.md)
+- [Hướng dẫn hoàn tất GitHub & nộp bài](docs/github_va_nop_bai.md) · [Chia tệp theo vai trò để đẩy lên GitHub](docs/quan_ly_nhom/phan_cong_tep.md)
 
 ## Giới hạn đã biết
 

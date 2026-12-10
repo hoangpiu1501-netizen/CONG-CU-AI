@@ -1,5 +1,7 @@
 # Bằng chứng thứ tự spec / test
 
+> Mã commit nhắc trong tệp này (ví dụ `a90a289`, `d2a8a3f`) thuộc lịch sử phát triển gốc trên máy trưởng nhóm (tác giả `Codex AI-assisted` và tài khoản Git `minhducdevelop`), được đẩy lên nhánh lưu trữ `lich-su-goc`. Nhánh `main` trên GitHub do từng thành viên đẩy lại theo vai trò, theo `docs/quan_ly_nhom/phan_cong_tep.md`; trên `main`, test chấp nhận (bước 3) và test giao diện (bước 11) cũng vào trước mã tương ứng.
+
 Commit gốc `5dd3bc3`: `test: define CK11 acceptance cases before implementation`.
 
 Tác giả: Codex AI-assisted <codex@local.invalid>; không đại diện commit của sinh viên.

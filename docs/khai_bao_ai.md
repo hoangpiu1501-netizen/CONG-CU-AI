@@ -14,6 +14,8 @@ Thực hiện đúng Phụ lục 6 của Sổ tay triển khai dự án cuối k
 | *(Chờ bổ sung)* | Nguyễn Hữu Huy Hoàng – 23110339 (Backend & AI/DL) | *(Điền công cụ nếu dùng thêm)* | Tinh chỉnh backend, kiểm thử Ollama cục bộ, đối soát chỉ số RAG/DOCX | *(Điền PR / commit thật)* | Cao Vũ Khương Duy duyệt PR và chạy `python -m scripts.evaluate` |
 | *(Chờ bổ sung)* | Cao Vũ Khương Duy – 23110163 (Giao diện & Truyền thông) | *(Điền công cụ nếu dùng thêm)* | Tinh chỉnh giao diện, hướng dẫn sử dụng, slide và video thuyết trình | *(Điền PR / commit thật)* | Nguyễn Minh Đức duyệt PR và kiểm tra giao diện trên trình duyệt |
 
+Mã commit nhắc trong tệp này (ví dụ `a90a289`, `d2a8a3f`) thuộc lịch sử phát triển gốc trên máy trưởng nhóm (tác giả `Codex AI-assisted` và tài khoản Git `minhducdevelop`), được đẩy lên nhánh lưu trữ `lich-su-goc`. Nhánh `main` trên GitHub do từng thành viên đẩy lại theo vai trò, theo `docs/quan_ly_nhom/phan_cong_tep.md`; trên `main`, test chấp nhận (bước 3) và test giao diện (bước 11) cũng vào trước mã tương ứng. Commit trên `main` giữ dòng `AI-assisted` và do người đẩy rà soát.
+
 ## 2. Khai báo mô hình AI sử dụng bên trong sản phẩm (M1, M7, M8)
 
 - **Mô hình ngôn ngữ cục bộ (M1 — `app/llm.py`):** Gọi Ollama cục bộ qua `POST /api/chat` (mô hình mặc định `qwen2.5:3b`, hỗ trợ `qwen2.5:0.5b` / `1.5b` trên máy yếu), đặt `temperature = 0`, câu lệnh hệ thống đủ 4 thành phần (`VAI TRÒ`, `NGUỒN`, `ĐỊNH DẠNG`, `LỐI RA`), ghi `prompt_eval_count` vào bảng `audit`. Khi không có Ollama hoặc `LLM_MODE=offline`, hệ thống chuyển sang chế độ mẫu an toàn (`mode = template`) và không tự bịa nội dung.

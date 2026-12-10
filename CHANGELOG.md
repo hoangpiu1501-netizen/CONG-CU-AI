@@ -7,6 +7,7 @@
 - Điện thoại: thanh điều hướng dưới đáy, không cuộn ngang ở 390 px; nút điều hướng giữ tên cho trình đọc màn hình. Không còn chữ nhỏ hơn 12 px.
 - 4 test giao diện mới (`tests/test_ui_layout.py`, spec dòng 45–47); quay lại video demo và chụp lại ảnh bằng chứng với giao diện mới.
 - 82 test (`evidence/pytest.txt`).
+- Chia 155 tệp theo vai trò thành 17 bước đẩy lên GitHub (`docs/quan_ly_nhom/phan_cong_tep.md`, `scripts/chia_viec.py`): mỗi tệp thuộc đúng một bước, thứ tự giữ CI xanh, kèm gói cho từng thành viên và lệnh đối chiếu bản cuối.
 
 ## Chưa phát hành — 04–07/12/2026
 

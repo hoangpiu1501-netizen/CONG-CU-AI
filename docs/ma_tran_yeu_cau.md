@@ -27,11 +27,11 @@
 
 | # | Sản phẩm bàn giao | Trạng thái & Vị trí tệp trong kho | Việc nhóm cần hoàn tất khi nộp chính thức |
 |---|---|---|---|
-| **1** | Kho mã nguồn GitHub | Kho Git cục bộ sạch, lịch sử commit tách `test:` và `feat:`, `README.md` chạy trong 3 lệnh (≤ 5 lệnh) | Tạo repo GitHub private, `git push`, mời giảng viên làm cộng tác viên |
+| **1** | Kho mã nguồn GitHub | Kho Git cục bộ sạch, lịch sử commit tách `test:` và `feat:`, `README.md` chạy trong 3 lệnh (≤ 5 lệnh) | Tạo repo GitHub private, mời giảng viên; mỗi thành viên đẩy phần mình theo 17 bước trong [phan_cong_tep.md](quan_ly_nhom/phan_cong_tep.md) |
 | **2** | Bản phát hành (`release v1.0`) | Script `python -m scripts.package_release` đóng gói `dist/CK11_VanThuAI_v1.0.zip` sạch (không `.venv`, `node_modules`, `runtime`, `.env`) | Gắn thẻ `v1.0` và phát hành GitHub Release trước hạn M3 |
 | **3** | Bộ dữ liệu | `data/` (40 DOCX mô phỏng `VB001..VB040`, kho tri thức, 30 câu vàng, 16 câu dev, 10 câu ngoài, 12 nhiệm vụ Agent), `scripts/seed.py`, `docs/data_card.md` | Đã hoàn chỉnh và tái lập được 100% |
 | **4** | Tài liệu kỹ thuật | `docs/SRS.md`, `spec.md`, `docs/kien_truc.md`, `docs/danh_gia.md`, `docs/chi_so.md`, `docs/huong_dan_trien_khai.md`, `docs/huong_dan_su_dung.md` | Đã hoàn chỉnh kèm sơ đồ Mermaid, ảnh chụp màn hình và lệnh tái lập |
 | **5** | Hồ sơ quản trị & đề xuất triển khai | `docs/ho_so_quan_tri.md`, `docs/roi.md` | Đã hoàn chỉnh theo đúng biểu mẫu Sổ tay |
-| **6** | Hồ sơ quản lý nhóm | `docs/quan_ly_nhom/` (`cam_ket_nhom.md`, `ke_hoach.md`, `bien_ban_01..04.md`, `nhat_ky_tuan_1..3.md`, mẫu `danh_gia_cheo.md`), `docs/khai_bao_ai.md` | Đã có cam kết (28/11), 4 biên bản họp (28/11, 01/12, 04/12, 11/12), nhật ký 3 tuần. Còn: mỗi người nộp riêng phiếu đánh giá chéo trên MS Teams |
+| **6** | Hồ sơ quản lý nhóm | `docs/quan_ly_nhom/` (`cam_ket_nhom.md`, `ke_hoach.md`, `bien_ban_01..04.md`, `nhat_ky_tuan_1..3.md`, mẫu `danh_gia_cheo.md`), `docs/khai_bao_ai.md` | Đã có cam kết (28/11), 4 biên bản họp (28/11, 01/12, 04/12, 11/12), nhật ký 3 tuần, bảng chia tệp theo vai trò ([phan_cong_tep.md](quan_ly_nhom/phan_cong_tep.md)). Còn: điền liên kết PR vào nhật ký tuần 3; mỗi người nộp riêng phiếu đánh giá chéo trên MS Teams |
 | **7** | Video demo dự phòng | `media/demo-ck11.webm` (3 phút 54 giây, quay lại ngày 11/12/2026 với giao diện mới, quay luồng chính đầu–cuối có phụ đề trong khung hình, gồm cảnh từ chối văn bản mật và ghi sổ văn bản đến) + `media/demo-ck11.srt` + `media/kich_ban_demo.md` | Đã hoàn chỉnh (nhóm có thể thu âm thuyết minh thêm nếu muốn) |
 | **8** | Bài trình bày bảo vệ | `media/bao_ve_CK11.pptx` (đúng 10 trang chiếu) + `docs/cau_hoi_bao_ve.md` (10 câu hỏi dự kiến kèm tệp bằng chứng mở trong 10 giây) | Đã hoàn chỉnh |
