@@ -1,11 +1,49 @@
 <!doctype html>
 <html lang="vi">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123d36"><title>Văn Thư AI · Không gian làm việc</title><link rel="stylesheet" href="/web/style.css"></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d36">
+<title>Văn Thư AI · Không gian làm việc</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
 <body>
-<aside class="sidebar"><a class="brand" href="/"><span class="brand-icon">V<span>✦</span></span><span>Văn Thư <b>AI</b><small>TRỢ LÝ VĂN PHÒNG</small></span></a>
-<div class="workspace-label">KHÔNG GIAN LÀM VIỆC</div><nav id="nav" aria-label="Điều hướng chính"></nav>
-<div class="sidebar-bottom"><div class="privacy-icon">◇</div><b>Dữ liệu ở lại máy bạn</b><p>Thử nghiệm với tài liệu mô phỏng.<br>Không tải lên văn bản mật.</p><a href="/docs" target="_blank" rel="noopener">Tài liệu API ↗</a><div class="course">CK11 · CSE3051<br>Phiên bản 1.0</div></div></aside>
-<div class="main-shell"><header><div class="breadcrumb">Không gian làm việc <span>/</span> <b id="crumb">Tổng quan</b></div><div class="header-right"><span class="local-tag"><i></i> Chạy cục bộ</span><label class="sr-only" for="role">Vai trò</label><select id="role"><option value="editor">Người soạn</option><option value="reviewer">Người kiểm soát</option><option value="leader">Lãnh đạo</option><option value="clerk">Văn thư</option></select><button id="logout" class="icon-btn" title="Đăng xuất">↪</button><span class="avatar">VT</span></div></header>
-<main id="content" tabindex="-1"></main><footer class="app-footer"><span>VĂN THƯ AI · Dự án học phần Các công cụ trong AI</span><span>AI hỗ trợ. Con người chịu trách nhiệm.</span></footer></div>
-<div id="toast" role="status" aria-live="polite"></div><dialog id="modal"><div id="modal-content"></div></dialog>
-<script src="/web/app.js" defer></script></body></html>
+<aside class="sidebar">
+<div class="sidebar-inner">
+  <a class="brand" href="/" aria-label="Văn Thư AI – Trang chủ">
+    <span class="brand-mark" aria-hidden="true">V<svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span>
+    <span class="brand-name">Văn Thư <b>AI</b><small>Trợ lý văn phòng</small></span>
+  </a>
+  <div class="nav-label">Không gian làm việc</div>
+  <nav id="nav" aria-label="Điều hướng chính"></nav>
+  <div class="sidebar-card">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+    <b>Dữ liệu ở lại máy bạn</b>
+    <p>Thử nghiệm với tài liệu mô phỏng. Không tải lên văn bản mật.</p>
+    <a href="/docs" target="_blank" rel="noopener">Tài liệu API ↗</a>
+  </div>
+  <div class="course">CK11 · CSE3051 · Phiên bản 1.0</div>
+</div>
+</aside>
+<div class="main-shell">
+  <header class="topbar">
+    <div class="breadcrumb"><span class="header-mark" aria-hidden="true">V</span><span class="crumb-root">Không gian làm việc</span><span class="crumb-sep" aria-hidden="true">/</span><b id="crumb">Tổng quan</b></div>
+    <div class="header-right">
+      <span class="local-tag"><i></i>Chạy cục bộ</span>
+      <div class="role-picker">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>
+        <label class="sr-only" for="role">Vai trò</label>
+        <select id="role"><option value="editor">Người soạn</option><option value="reviewer">Người kiểm soát</option><option value="leader">Lãnh đạo</option><option value="clerk">Văn thư</option></select>
+      </div>
+      <button id="logout" class="icon-btn" title="Đăng xuất" aria-label="Đăng xuất"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H9"/><path d="M15 16l4-4-4-4M19 12H9"/></svg></button>
+      <span class="avatar" id="avatar" title="Người soạn">NS</span>
+    </div>
+  </header>
+  <main id="content" tabindex="-1"></main>
+  <footer class="app-footer"><span>Văn Thư AI · Dự án học phần Các công cụ trong AI</span><span>AI hỗ trợ. Con người chịu trách nhiệm.</span></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="modal"><div id="modal-content"></div></dialog>
+<script src="/web/app.js" defer></script>
+</body>
+</html>
