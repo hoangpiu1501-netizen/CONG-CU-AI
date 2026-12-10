@@ -1,6 +1,7 @@
 """Allowlist release packaging. No runtime, credentials, dependencies or reference PDFs."""
 import hashlib
 import json
+import subprocess
 import zipfile
 from pathlib import Path
 
@@ -14,6 +15,9 @@ def package():
     files=[ROOT/f for f in FILES if (ROOT/f).is_file()]
     for folder in FOLDERS:
         files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
+    if (ROOT/'.git').exists():  # chỉ tệp Git theo dõi: bỏ tệp do công cụ/IDE tạo trong các thư mục trên
+        tracked=set(subprocess.run(['git','-C',str(ROOT),'ls-files'],capture_output=True,text=True,check=True).stdout.splitlines())
+        files=[p for p in files if p.relative_to(ROOT).as_posix() in tracked]
     with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for p in sorted(files):
             name=p.relative_to(ROOT).as_posix()
