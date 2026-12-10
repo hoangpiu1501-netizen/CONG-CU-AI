@@ -97,7 +97,7 @@ def main():
         if args.record:
             p.wait_for_timeout(3000)
         else:
-            p.set_viewport_size({'width':390,'height':844});p.screenshot(path=str(evidence/'ui-mobile.png'),full_page=True)
+            p.set_viewport_size({'width':390,'height':844});p.screenshot(path=str(evidence/'ui-mobile.png'))
             assert p.evaluate('document.documentElement.scrollWidth<=window.innerWidth'), 'mobile horizontal overflow'
         video=p.video;duration=time.monotonic()-started
         ctx.close()

@@ -2,7 +2,7 @@
 
 | Tài sản | Nguồn | Cách tái tạo | Quyền / kiểm |
 |---|---|---|---|
-| UI | HTML/CSS/JS do AI hỗ trợ tạo cho CK11 | run.py | mã MIT; không logo/hình người thật |
+| UI | HTML/CSS/JS do AI hỗ trợ tạo cho CK11; biểu tượng là nét SVG tự vẽ trong `web/app.js`, không lấy từ thư viện biểu tượng | run.py | mã MIT; không logo/hình người thật |
 | Ảnh chụp ứng dụng | Playwright chụp máy chủ local | python -m scripts.browser_demo | dữ liệu mô phỏng; kiểm chữ và kích thước |
 | Video dự phòng | ghi màn hình luồng thao tác thực bằng Playwright | python -m scripts.browser_demo --record | không giọng/khuôn mặt thật; phụ đề trong khung và SRT |
 | Slide bảo vệ | nội dung dự án, số đo evidence | scripts/make_slides.mjs | chữ và hình khối tự tạo; tên thành viên do người dùng cung cấp |
