@@ -68,6 +68,7 @@ Cài Ollama, chạy `ollama pull qwen2.5:3b`, để Ollama phục vụ tại `12
 
 ## Danh mục tài liệu bàn giao
 
+- [Báo cáo dự án nhóm](docs/bao_cao_du_an.md) · bản Word [media/bao_cao_CK11.docx](media/bao_cao_CK11.docx) (dựng lại: `python -m scripts.make_report`)
 - [Ma trận yêu cầu và trạng thái bàn giao](docs/ma_tran_yeu_cau.md)
 - [Đặc tả yêu cầu phần mềm rút gọn (SRS)](docs/SRS.md) · [Đặc tả bảng ví dụ (spec.md)](spec.md) · [Kiến trúc, API & CSDL](docs/kien_truc.md)
 - [Thẻ dữ liệu (Data card)](docs/data_card.md) · [Hợp đồng chỉ số](docs/chi_so.md) · [Báo cáo đánh giá chất lượng](docs/danh_gia.md)
