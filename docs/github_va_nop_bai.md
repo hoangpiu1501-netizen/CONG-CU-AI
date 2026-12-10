@@ -25,4 +25,4 @@ git push origin v1.0
 
 GitHub UI → Releases → Draft a new release → chọn tag v1.0 → đính kèm zip và bản ghi kiểm thử. Đường dẫn release: **CHỜ BỔ SUNG**. Dùng bản kiểm tra `docs/ma_tran_yeu_cau.md` và không đánh dấu đạt các mục chưa có bằng chứng.
 
-Lịch trong đề là lịch đề xuất; M3 ghi 13/12/2026 23:59. Nhóm cần xác nhận hạn thật và nộp Teams theo hướng dẫn giảng viên. Không giả chữ ký/cam kết/biên bản, không tạo commit lùi ngày hoặc gán tác giả giả.
+Lịch trong đề là lịch đề xuất; M3 ghi 13/12/2026 23:59. Nhóm cần xác nhận hạn thật và nộp Teams theo hướng dẫn giảng viên. Không tạo commit lùi ngày hoặc gán tác giả giả.

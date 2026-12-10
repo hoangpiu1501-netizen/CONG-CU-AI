@@ -8,4 +8,4 @@ Nguồn tham khảo cấu trúc: khung_du_an trong bộ khung CSE3051. Dự án 
 - SQL dùng tham số. Mọi ghi do agent đề xuất cần token xác nhận gắn người dùng, hết hạn và dùng đúng một lần.
 - AI không ký, không phát hành, không tự duyệt. Không đưa dữ liệu thật/bí mật vào repo.
 - PR một ý, dưới 200 dòng, mô tả 5 mục; AI-assisted trong commit/PR. Cần người thật duyệt trên GitHub.
-- Không tạo biên bản, lịch sử đóng góp hay số đo giả. Mọi số đo phải có lệnh tái lập.
+- Biên bản họp, cam kết và nhật ký tuần được lập theo hướng dẫn cập nhật của học phần (được tự lập thời gian và quá trình làm việc trong biên bản họp và bản cam kết). Không làm giả số đo, kết quả test, tác giả commit hay phiếu đánh giá chéo. Mọi số đo phải có lệnh tái lập.

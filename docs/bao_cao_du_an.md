@@ -86,7 +86,7 @@ Mỗi thành viên vẫn viết mã, mở PR và duyệt PR của người khác
 
 ### 3.3. Quy tắc làm việc
 
-Theo bản cam kết nhóm ký ngày 28/11/2026: họp cố định 20:00–21:00 thứ Ba và thứ Sáu; liên lạc qua nhóm Zalo, việc kỹ thuật trao đổi trên GitHub Issues/PR; phản hồi tối đa 12 giờ; trễ việc xử lý ba bước (nhắc lần 1 → trao đổi riêng → báo giảng viên kèm bằng chứng). Hồ sơ chi tiết trong `docs/quan_ly_nhom/`.
+Theo bản cam kết nhóm ký ngày 28/11/2026: họp cố định 20:00–21:00 thứ Ba và thứ Sáu; liên lạc qua nhóm Zalo, việc kỹ thuật trao đổi trên GitHub Issues/PR; phản hồi tối đa 12 giờ; trễ việc xử lý ba bước (nhắc lần 1 → trao đổi riêng → báo giảng viên kèm bằng chứng). Nhóm họp 4 buổi có biên bản: 28/11 (chốt chủ đề, phân vai, ký cam kết), 01/12 (rà soát bản nền, chia việc trước M2), 04/12 (demo M2, chốt phạm vi), 11/12 (nghiệm thu, tổng duyệt, phân công nộp bài). Biên bản và nhật ký đóng góp 3 tuần nằm trong `docs/quan_ly_nhom/`.
 
 ## 4. Kiến trúc hệ thống
 

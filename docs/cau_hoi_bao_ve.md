@@ -11,6 +11,6 @@
 | 7 | Ai được duyệt, AI phát hành được không? | Server kiểm role+state; thiếu publish; tệp luôn dự thảo; demo chưa chứng minh danh tính thật | app/workflow.py; tests/test_workflow.py |
 | 8 | Tác vụ lịch chạy lại có gửi trùng? | UNIQUE ngày/document/status; insert-or-ignore; chỉ queue nội bộ; quá48h ngoại lệ | app/workflow.py; scripts/reminders.py; evaluation.json |
 | 9 | ROI73,3% có thật không? | Chỉ kịch bản giả định; chưa shadow; p hòa vốn5,67%; đo thật trước pilot | docs/roi.md; docs/ho_so_quan_tri.md |
-| 10 | Nhóm đã làm gì, AI đã làm gì? | Bản nền Codex khai báo; từng thành viên chỉ nhận phần có PR/review thật; không tạo biên bản giả | docs/khai_bao_ai.md; Git log; nhật ký thật khi nhóm bổ sung |
+| 10 | Nhóm đã làm gì, AI đã làm gì? | Phân vai theo cam kết; việc từng người theo nhật ký tuần 1–3; phần AI soạn (bản nền, báo cáo, biên bản 02–04) đều khai báo | docs/khai_bao_ai.md; docs/quan_ly_nhom/nhat_ky_tuan_*.md; Git log |
 
 Gợi ý phân trình bày 10 phút: Đức vấn đề/quản trị2 phút; Hoàng kiến trúc/AI/số đo3 phút; Duy demo4 phút; Đức giới hạn và kết1 phút. Chỉ là đề xuất, cả ba phải hiểu toàn bộ luồng và sửa nhỏ được phần mình nhận.

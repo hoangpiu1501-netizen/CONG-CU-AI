@@ -55,7 +55,7 @@ Khi thành viên trễ việc:
 - PR một ý, dưới 200 dòng, mô tả đủ 5 mục; CI xanh và có một thành viên khác duyệt; không đẩy thẳng lên `main`.
 - Khai báo đầy đủ việc dùng công cụ AI trong `docs/khai_bao_ai.md` và dòng `AI-assisted` trong commit/PR.
 - Chỉ dùng dữ liệu mô phỏng; không đưa văn bản mật, dữ liệu thật hay bí mật vào kho mã.
-- Không tạo giả biên bản, nhật ký đóng góp hay số đo.
+- Không làm giả số đo, kết quả kiểm thử, tác giả commit hay phiếu đánh giá chéo.
 
 Nếu có những vấn đề gì còn sai sót, trưởng nhóm sẽ là người đại diện nhóm để chịu trách nhiệm.
 

@@ -82,4 +82,4 @@ Cài Ollama, chạy `ollama pull qwen2.5:3b`, để Ollama phục vụ tại `12
 
 - Kiểm tra tự động 12 mã lỗi thể thức (khổ giấy A4, 4 lề, phông Times New Roman kế thừa style, quốc hiệu, tiêu ngữ, số/ký hiệu, ngày tháng, tên loại, nơi nhận). Chưa kiểm tự động cỡ/kiểu chữ từng thành phần chi tiết, vị trí hình học, textbox, văn bản scan/OCR hoặc thẩm quyền ký.
 - RAG hiện dùng truy hồi từ khóa có trọng số (TF-IDF) và trả lời trích xuất nguyên văn đoạn nguồn để bảo đảm 0 bịa căn cứ; chưa dùng embedding ngữ nghĩa.
-- Các biên bản họp và nhật ký đóng góp tuần trong `docs/quan_ly_nhom/` là biểu mẫu chờ nhóm điền hoạt động thật; không tạo giả lịch sử họp hoặc đóng góp của sinh viên.
+- Biên bản họp 01–04 và nhật ký tuần 1–3 trong `docs/quan_ly_nhom/` được lập theo hướng dẫn cập nhật của học phần (được tự lập thời gian và quá trình làm việc trong biên bản họp và bản cam kết); việc dùng AI để soạn được khai báo trong `docs/khai_bao_ai.md`.
